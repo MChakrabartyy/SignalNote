@@ -1,193 +1,52 @@
 # SignalNote
 
-AI-powered feedback analysis agent that aggregates noisy product feedback, detects meaningful volume changes, and generates decision-ready narratives with evidence so PMs can act quickly.
+SignalNote finds sudden changes in product feedback and turns each one into a decision a product manager can act on, with the evidence beside it.
 
-**Cloudflare PM Intern Assignment**
+It was first built for a **Cloudflare PM Intern Assignment**, on Workers, D1, KV and Workers AI. This version is a static page, so nobody can use the owner's AI allowance or database.
 
-## Key Insight
+## Who pays for the AI
 
-PMs are drowning in scattered feedback. SignalNote doesn't just aggregate—it tells you **what changed**, **why it matters now**, and **what decision this forces**.
+Each visitor enters their own Claude API key. Their browser sends the feedback and the key straight to Claude, and Claude bills them. The key stays in the page's memory until they reload or close it. SignalNote has no server, database or AI account behind it.
 
-## Cloudflare Products Used
+Without a key, the page still detects the spike and shows a sample explanation that is marked as a sample.
 
-| Product | Purpose | Justification |
-|---------|---------|---------------|
-| **Workers** | Host API + serve UI | Serverless, instant deploy, single entry point |
-| **D1** | Store feedback & narratives | Relational queries needed (joins, time ranges, aggregations) |
-| **KV** | Store baselines & config | Fast reads for detection thresholds, eventually consistent is fine |
-| **Workers AI** | Generate narratives | Native integration, no API keys, low latency |
+## How it works
 
-## Architecture
+1. The page loads 65 made-up messages, dated relative to now. Visitors can add their own, which stay in the page.
+2. For each product area, it compares the last 24 hours with the daily average of the six days before. Five or more messages at twice the average or higher counts as a spike.
+3. With a key, Claude (`claude-haiku-5-5`) explains each spike: what changed, why now, who is affected, likely causes, one decision and a confidence level.
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    Cloudflare Workers                           │
-│  ┌───────────────────────────────────────────────────────────┐ │
-│  │                   src/index.ts                            │ │
-│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────────┐  │ │
-│  │  │ GET /   │  │POST/api │  │POST/api │  │ GET/api     │  │ │
-│  │  │  (UI)   │  │/feedback│  │/detect  │  │ /narratives │  │ │
-│  │  └────┬────┘  └────┬────┘  └────┬────┘  └──────┬──────┘  │ │
-│  └───────┼────────────┼───────────┼───────────────┼─────────┘ │
-│          │            │           │               │            │
-│  ┌───────▼────────────▼───────────▼───────────────▼─────────┐ │
-│  │                    Bindings Layer                         │ │
-│  │  ┌─────────┐  ┌─────────┐  ┌─────────────────────────┐   │ │
-│  │  │   D1    │  │   KV    │  │      Workers AI         │   │ │
-│  │  │Database │  │ Store   │  │ (@cf/meta/llama-3.1-8b) │   │ │
-│  │  └─────────┘  └─────────┘  └─────────────────────────┘   │ │
-│  └───────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-## Quick Start
-
-### 1. Install Dependencies
-
-```bash
-cd signalnote
-npm install
-```
-
-### 2. Create Cloudflare Resources
-
-```bash
-# Create D1 database
-npx wrangler d1 create signalnote-db
-# Copy the database_id to wrangler.toml
-
-# Create KV namespace
-npx wrangler kv:namespace create SIGNALNOTE_KV
-# Copy the id to wrangler.toml
-```
-
-### 3. Update wrangler.toml
-
-Replace `YOUR_D1_DATABASE_ID` and `YOUR_KV_NAMESPACE_ID` with the actual IDs from step 2.
-
-### 4. Run Migrations
-
-```bash
-# For local development
-npx wrangler d1 execute signalnote-db --local --file=migrations/0001_init.sql
-
-# For production
-npx wrangler d1 execute signalnote-db --file=migrations/0001_init.sql
-```
-
-### 5. Local Development
-
-```bash
-npx wrangler dev
-```
-
-Visit `http://localhost:8787`
-
-### 6. Deploy
-
-```bash
-npx wrangler deploy
-```
-
-## API Endpoints
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/` | GET | UI page |
-| `/api/health` | GET | Health check with binding status |
-| `/api/seed` | POST | Seed mock data (65 feedback items) |
-| `/api/feedback` | POST | Ingest single feedback item |
-| `/api/detect` | POST | Run detection + generate narratives |
-| `/api/narratives` | GET | List narratives with evidence |
-
-### Example: Ingest Feedback
-
-```bash
-curl -X POST https://signalnote.YOUR_SUBDOMAIN.workers.dev/api/feedback \
-  -H "Content-Type: application/json" \
-  -d '{"source": "support", "product_area": "billing", "text": "I was charged twice!"}'
-```
-
-## How It Works
-
-### 1. Data Ingestion
-Feedback items are ingested via `/api/feedback` or seeded with mock data via `/api/seed`. Each item has:
-- `source`: support, discord, github, twitter, email
-- `product_area`: onboarding, billing, security, performance
-- `text`: The actual feedback content
-
-### 2. Change Detection
-When `/api/detect` is called:
-1. For each product area, count feedback in the last 24 hours
-2. Compare to the 7-day average (baseline)
-3. If count >= 5 AND ratio >= 2x baseline, it's a "spike"
-4. Thresholds are configurable in KV (`config:thresholds`)
-
-### 3. Narrative Generation
-For detected changes:
-1. Gather evidence (feedback items from the spike)
-2. Send to Workers AI (Llama 3.1 8B) with a structured prompt
-3. AI returns JSON with: what_changed, why_now, who_impacted, possible_causes, decision, confidence
-4. Store in D1 with linked evidence
-
-### 4. UI Display
-The UI shows:
-- Confidence-coded badges (high=red, medium=yellow, low=blue)
-- Metrics (24h count, 7d avg, spike ratio)
-- Expandable evidence section
-- Actionable decision recommendation
-
-## Database Schema
-
-```sql
--- Feedback items from various sources
-CREATE TABLE feedback (
-    id TEXT PRIMARY KEY,
-    source TEXT NOT NULL,
-    product_area TEXT NOT NULL,
-    text TEXT NOT NULL,
-    sentiment TEXT,
-    created_at TEXT NOT NULL
-);
-
--- Generated narratives
-CREATE TABLE narratives (
-    id TEXT PRIMARY KEY,
-    product_area TEXT NOT NULL,
-    window_start TEXT NOT NULL,
-    window_end TEXT NOT NULL,
-    change_type TEXT NOT NULL,
-    narrative_json TEXT NOT NULL,
-    narrative_text TEXT NOT NULL,
-    confidence TEXT NOT NULL,
-    metrics_json TEXT,
-    created_at TEXT NOT NULL
-);
-
--- Link narratives to evidence
-CREATE TABLE narrative_evidence (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    narrative_id TEXT NOT NULL,
-    feedback_id TEXT NOT NULL
-);
-```
-
-## Mock Data
-
-The seed endpoint creates 65 feedback items distributed as:
-
-| Product Area | Days 1-6 | Day 7 (spike) | Total |
-|--------------|----------|---------------|-------|
+| Product area | Six days before | Last 24 hours | Total |
+|--------------|-----------------|---------------|-------|
 | billing | 8 | 15 | 23 |
 | onboarding | 10 | 2 | 12 |
-| security | 12 | 3 | 15 |
-| performance | 12 | 3 | 15 |
+| security | 13 | 2 | 15 |
+| performance | 13 | 2 | 15 |
 
-This ensures billing will be detected as a spike (15 items in 24h vs ~1.3/day baseline).
+## Run it
 
-## Friction Log
+```bash
+npm install
+npm run dev      # http://localhost:8787
+npm test
+npm run deploy
+```
 
-See [FRICTION_LOG.md](./FRICTION_LOG.md) for detailed notes on issues encountered during development.
+Don't add an AI, database or KV binding to `wrangler.toml`. Visitors would then be using your account, and a test fails if one appears.
+
+## Files
+
+```
+public/index.html     The page
+public/app.js         What the page does
+public/signals.js     Sample feedback, detection and the Claude request
+public/_headers       Lets the page connect to Claude and nowhere else
+test/                 Tests
+```
+
+## Notes from the first version
+
+The rest of this page, and [FRICTION_LOG.md](./FRICTION_LOG.md), describe the original build on D1, KV and Workers AI.
 
 ### Summary of Key Friction Points
 
@@ -235,21 +94,6 @@ See [FRICTION_LOG.md](./FRICTION_LOG.md) for detailed notes on issues encountere
 **Problem:** When a Worker fails due to a missing or misconfigured binding, you have to check logs. The dashboard doesn't show binding health or configuration status.
 
 **Suggestion:** Add a "Bindings" tab in the Worker dashboard showing each binding's status, last accessed time, and configuration. Flag any bindings that haven't been used or appear misconfigured.
-
-## File Structure
-
-```
-signalnote/
-├── src/
-│   └── index.ts          # Main Worker (all routes + UI)
-├── migrations/
-│   └── 0001_init.sql     # D1 schema
-├── wrangler.toml         # Bindings config
-├── package.json
-├── tsconfig.json
-├── README.md             # This file
-└── FRICTION_LOG.md       # Development friction notes
-```
 
 ## License
 

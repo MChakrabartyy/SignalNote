@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Finds sudden changes in product feedback and explains them, using your own Claude API key.">
+  <title>SignalNote</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Signal<span>Note</span></div>
+      <div class="actions">
+        <button id="reset" class="btn-secondary">Reset feedback</button>
+        <button id="detect" class="btn-primary">Run detection</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="panel">
+        <label for="key">Your Claude API key</label>
+        <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Leave empty to see a sample explanation">
+        <p>
+          AI requests go from your browser straight to Claude and are billed to you. SignalNote never receives your key,
+          and this page forgets it when you reload or close it.
+          <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer">Get a key</a>
+        </p>
+      </div>
+
+      <form id="add" class="panel">
+        <div class="row">
+          <label>Area <select id="area"></select></label>
+          <label>Source <select id="source"></select></label>
+          <label class="wide">Feedback <input id="text" maxlength="500" required placeholder="Add your own feedback to the last 24 hours"></label>
+          <button class="btn-secondary">Add</button>
+        </div>
+        <p>The page starts with 65 made-up messages. Anything you add stays in this page and goes to Claude only when you run detection with a key.</p>
+      </form>
+
+      <div id="loading" class="loading"><div class="spinner"></div></div>
+      <div id="signals">
+        <div class="empty-state">
+          <h3>No signals yet</h3>
+          <p>Run detection to compare the last 24 hours with the week before.</p>
+        </div>
+      </div>
+      <div class="status-bar"><span id="status" role="status"></span></div>
+    </main>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
