@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Not "signalnote": that name is the first version, which is still online.
+  "name": "signalnote-app",
+  "main": "server/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/mcp"] },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "LEDGER", "class_name": "Ledger" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Ledger"] }],
+  // Counted for each network before any storage is touched.
+  "ratelimits": [
+    { "name": "REQUESTS", "namespace_id": "20811", "simple": { "limit": 180, "period": 60 } },
+    { "name": "WRITES", "namespace_id": "20812", "simple": { "limit": 60, "period": 60 } }
+  ],
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}
