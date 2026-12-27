@@ -6,12 +6,12 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": { "directory": "./dist", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/mcp"] },
-  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "LEDGER", "class_name": "Ledger" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Ledger"] }],
-  // Counted for each network before any storage is touched.
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "LEDGER", "class_name": "Ledger" }, { "name": "GATES", "class_name": "Gate" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Ledger", "Gate"] }],
+  // A cheap first check for each network. It is approximate, so the Gate object keeps the exact count.
   "ratelimits": [
-    { "name": "REQUESTS", "namespace_id": "20811", "simple": { "limit": 180, "period": 60 } },
-    { "name": "WRITES", "namespace_id": "20812", "simple": { "limit": 60, "period": 60 } }
+    { "name": "REQUESTS", "namespace_id": "20811", "simple": { "limit": 300, "period": 60 } },
+    { "name": "WRITES", "namespace_id": "20812", "simple": { "limit": 120, "period": 60 } }
   ],
   "preview_urls": false,
   "observability": { "enabled": true }

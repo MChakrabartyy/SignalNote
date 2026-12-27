@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { detect } from "../core/detect.ts";
 import { connection, readDraft, write } from "../web/src/ai.ts";
 import { asMessages } from "../web/src/example.ts";
-import { dateOrder, githubIssues, guessColumns, parseCsv, parseDate, toMessages } from "../web/src/import.ts";
+import { batches, dateOrder, githubIssues, guessColumns, parseCsv, parseDate, toMessages } from "../web/src/import.ts";
 
 describe("CSV files", () => {
   it("reads quotes, line breaks, semicolons and a byte order mark", () => {
@@ -37,6 +37,19 @@ describe("CSV files", () => {
     expect(iso("2026-01-04T23:59:10Z")).toBe("2026-01-04");
     const missing = ["31/02/2026", "2026-02-31", "2026-02-31 10:00", "2026-02-31T10:00:00Z", "2026-2-31", "Feb 31, 2026", "Tue, 31 Feb 2026 10:00:00 +0000"];
     for (const bad of [...missing, "soon", "", "5"]) expect(iso(bad)).toBeUndefined();
+  });
+  it("splits imports by the size they have once sent", () => {
+    const one = (text: string) => ({ text, at: "2026-01-04T12:00:00.000Z", source: "Shop", rating: null });
+    for (const text of ["電".repeat(2_000), "\u0001".repeat(20_000), "short"]) {
+      const messages = Array.from({ length: 1_201 }, () => one(text));
+      const parts = batches(messages);
+      expect(parts.flat()).toEqual(messages);
+      for (const part of parts) {
+        expect(part.length).toBeLessThanOrEqual(500);
+        expect(new TextEncoder().encode(JSON.stringify({ messages: part })).length).toBeLessThanOrEqual(1_500_000);
+      }
+    }
+    expect(batches([])).toEqual([]);
   });
   it("counts rows it can't use", () => {
     expect(toMessages([["t", "d"], ["", "2026-01-01"], ["Hi", "?"]], { text: 0, date: 1, title: -1, rating: -1 }, "dmy", "x")).toEqual({ messages: [], skipped: 2 });
