@@ -25,9 +25,10 @@ const IDLE_DAYS = 90;
 export class Ledger extends DurableObject<Env> {
   async spend(what: keyof typeof DAILY, amount: number, who: string): Promise<"ok" | "yours" | "all"> {
     const today = Math.floor(Date.now() / DAY);
+    // Hash first. Waiting on it between the read and the write would let another request read the same counts.
+    const mine = `${what} ${(await hash(`${today} ${who}`)).slice(0, 16)}`;
     const counts = (await this.ctx.storage.get<{ day: number; all: Record<string, number>; each: Record<string, number> }>("counts")) ?? { day: 0, all: {}, each: {} };
     if (counts.day !== today) Object.assign(counts, { day: today, all: {}, each: {} });
-    const mine = `${what} ${(await hash(`${today} ${who}`)).slice(0, 16)}`;
     if ((counts.each[mine] ?? 0) + amount > PER_NETWORK[what]) return "yours";
     if ((counts.all[what] ?? 0) + amount > DAILY[what]) return "all";
     counts.each[mine] = (counts.each[mine] ?? 0) + amount;

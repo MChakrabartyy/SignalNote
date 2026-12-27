@@ -29,7 +29,14 @@ describe("CSV files", () => {
     expect(iso("October 12 2016")).toBe("2016-10-12");
     expect(iso("1767528000")).toBe("2026-01-04");
     expect(iso("2026-01-04 23:59:10")).toBe("2026-01-04");
-    for (const bad of ["31/02/2026", "soon", "", "5"]) expect(iso(bad)).toBeUndefined();
+    expect(iso("2024-02-29")).toBe("2024-02-29");
+    expect(iso("2026-1-4")).toBe("2026-01-04");
+    expect(iso("Tue, 06 Jan 2026 10:00:00 +0000")).toBe("2026-01-06");
+    expect(iso("Jan 6, 2026, 10:00 AM")).toBe("2026-01-06");
+    expect(iso("Tue Jan 06 10:00:00 2026")).toBe("2026-01-06");
+    expect(iso("2026-01-04T23:59:10Z")).toBe("2026-01-04");
+    const missing = ["31/02/2026", "2026-02-31", "2026-02-31 10:00", "2026-02-31T10:00:00Z", "2026-2-31", "Feb 31, 2026", "Tue, 31 Feb 2026 10:00:00 +0000"];
+    for (const bad of [...missing, "soon", "", "5"]) expect(iso(bad)).toBeUndefined();
   });
   it("counts rows it can't use", () => {
     expect(toMessages([["t", "d"], ["", "2026-01-01"], ["Hi", "?"]], { text: 0, date: 1, title: -1, rating: -1 }, "dmy", "x")).toEqual({ messages: [], skipped: 2 });
