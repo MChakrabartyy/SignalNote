@@ -1,4 +1,5 @@
 import type { NewMessage } from "../../core/schemas.ts";
+import { realDay } from "../../core/text.ts";
 
 /** Reads a CSV file, including quoted cells with commas, quotes and line breaks. */
 export function parseCsv(text: string): string[][] {
@@ -29,6 +30,15 @@ export function parseCsv(text: string): string[][] {
 }
 
 export type DateOrder = "dmy" | "mdy";
+/** For dates such as "Feb 31, 2026" or "2026-2-31": false when the day isn't in that month. */
+function namedDayExists(value: string): boolean {
+  const date = value.replace(/\s*\d{1,2}:\d.*$/, "").replace(/,$/, "");
+  const numbers = date.match(/(?<!\d)\d{1,2}(?!\d)/g) ?? [];
+  const day = /^\d{4}-\d/.test(date) ? numbers[1] : /\d{4}/.test(date) ? numbers[0] : undefined;
+  const at = Date.parse(`${date} 12:00 UTC`);
+  return !day || !Number.isFinite(at) || new Date(at).getUTCDate() === Number(day);
+}
+
 /** Reads a date cell. Returns milliseconds, or undefined. */
 export function parseDate(cell: string, order: DateOrder): number | undefined {
   const value = cell.trim();
@@ -40,9 +50,11 @@ export function parseDate(cell: string, order: DateOrder): number | undefined {
     const year = Number(y) + (y!.length === 2 ? 2000 : 0);
     time = Date.UTC(year, m - 1, d, 12);
     if (new Date(time).getUTCMonth() !== m - 1 || new Date(time).getUTCDate() !== d) return undefined;
-  } else if (/^\d{10}(\d{3})?$/.test(value)) time = Number(value) * (value.length === 10 ? 1000 : 1);
+  } else if (/^\d{4}-\d{2}-\d{2}/.test(value) && !realDay(value)) return undefined;
+  else if (/^\d{10}(\d{3})?$/.test(value)) time = Number(value) * (value.length === 10 ? 1000 : 1);
   else if (/^\d{4}-\d{2}-\d{2}$/.test(value)) time = Date.parse(`${value}T12:00:00Z`);
   else if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(value)) time = Date.parse(`${value.replace(" ", "T")}Z`);
+  else if (/\d{4}/.test(value) && !namedDayExists(value)) return undefined;
   else if (/\d{4}/.test(value) && /[a-z]{3}|^\d{4}-/i.test(value)) time = Date.parse(/\d:\d/.test(value) ? value : `${value} 12:00 UTC`);
   else return undefined;
   return Number.isFinite(time) && time > Date.UTC(1995, 0) && time < Date.now() + 2 * 86_400_000 ? time : undefined;

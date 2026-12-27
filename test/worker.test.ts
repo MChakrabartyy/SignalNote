@@ -128,8 +128,7 @@ it("deletes everything", async () => {
 });
 
 it("stops one network from making workspaces all day", async () => {
-  const statuses: number[] = [];
-  for (let i = 0; i < 5; i++) statuses.push((await newWorkspace()).status);
-  expect(statuses.filter((s) => s === 201)).toHaveLength(3);
-  expect(statuses.at(-1)).toBe(429);
+  // All at once, which is how a script would try to get past the limit.
+  const statuses = await Promise.all(Array.from({ length: 5 }, async () => (await newWorkspace()).status));
+  expect(statuses.toSorted()).toEqual([201, 201, 201, 429, 429]);
 });

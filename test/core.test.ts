@@ -1,3 +1,4 @@
+import { day, when } from "../core/schemas.ts";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { check, evidence, type Draft } from "../core/brief.ts";
@@ -166,4 +167,10 @@ describe("workspace", () => {
     input.draft.claims.forEach((c) => c.quotes.forEach((q) => (q.quote = "this was never written")));
     expect(() => new Workspace(store).saveBrief(input)).toThrow(/Not saved/);
   });
+});
+
+it("refuses days that don't exist", () => {
+  for (const bad of ["2026-02-31", "2026-02-31T10:00:00Z"]) expect(when.safeParse(bad).success).toBe(false);
+  expect(day.safeParse("2026-02-31").success).toBe(false);
+  expect(when.parse("2026-02-28")).toBe(Date.parse("2026-02-28T12:00:00Z"));
 });

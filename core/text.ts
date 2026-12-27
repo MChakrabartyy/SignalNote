@@ -101,3 +101,9 @@ export function clean(raw: string, limit = 2000): string {
     .trim()
     .slice(0, limit);
 }
+
+/** Whether text that starts with YYYY-MM-DD names a day that exists. `Date.parse` turns 31 February into 3 March. */
+export function realDay(value: string): boolean {
+  const at = Date.parse(`${value.slice(0, 10)}T00:00:00Z`);
+  return Number.isFinite(at) && new Date(at).toISOString().startsWith(value.slice(0, 10));
+}
