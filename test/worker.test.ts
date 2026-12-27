@@ -132,3 +132,14 @@ it("stops one network from making workspaces all day", async () => {
   const statuses = await Promise.all(Array.from({ length: 5 }, async () => (await newWorkspace()).status));
   expect(statuses.toSorted()).toEqual([201, 201, 201, 429, 429]);
 });
+
+it("holds one network to its requests a minute, even all at once", async () => {
+  // Start early in a minute, so that the count doesn't begin again halfway.
+  if (Date.now() % 60_000 > 45_000) await new Promise((done) => setTimeout(done, 60_500 - (Date.now() % 60_000)));
+  const key = `sn_${"0".repeat(16)}_${"0".repeat(32)}`;
+  const statuses = await Promise.all(Array.from({ length: 260 }, async () => (await ask("GET", "/api/v1/sources", key)).status));
+  const answered = statuses.filter((s) => s === 401).length;
+  expect(answered).toBeGreaterThan(100); // The tests above used some of the 180.
+  expect(answered).toBeLessThanOrEqual(180);
+  expect(statuses.filter((s) => s === 429)).toHaveLength(260 - answered);
+}, 30_000);

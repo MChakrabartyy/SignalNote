@@ -9,6 +9,7 @@ import { SqlStore } from "./store.ts";
 export interface Env {
   ROOMS: DurableObjectNamespace<Room>;
   LEDGER: DurableObjectNamespace<Ledger>;
+  GATES: DurableObjectNamespace<Gate>;
   REQUESTS: RateLimit;
   WRITES: RateLimit;
 }
@@ -44,6 +45,51 @@ async function spend(env: Env, what: keyof typeof DAILY, amount: number, who: st
   const wait = Math.ceil((DAY - (Date.now() % DAY)) / 1000);
   const name = what === "workspaces" ? "new workspaces" : "new messages";
   throw new UserError(429, "daily_limit", result === "yours" ? `You've reached today's limit for ${name}. It resets at midnight UTC.` : `SignalNote has reached its free limit for ${name} today. It resets at midnight UTC.`, wait);
+}
+
+/** How many requests that reach storage one network can make in a minute. */
+export const PER_MINUTE = { reads: 180, writes: 60 } as const;
+const MINUTE = 60_000;
+/** Counts are saved every this many requests, so a restart forgets fewer than this without a row written each time. */
+const SAVE_EVERY = 20;
+type Minute = { minute: number; reads: number; writes: number };
+
+/** Counts one network's requests exactly. Cloudflare's own limiter is approximate and lets bursts through. */
+export class Gate extends DurableObject<Env> {
+  #count: Minute = this.ctx.storage.kv.get<Minute>("count") ?? { minute: 0, reads: 0, writes: 0 };
+
+  enter(kind: keyof typeof PER_MINUTE): boolean {
+    const minute = Math.floor(Date.now() / MINUTE);
+    if (this.#count.minute !== minute) this.#count = { minute, reads: 0, writes: 0 };
+    if (this.#count[kind] >= PER_MINUTE[kind]) return false;
+    this.#count[kind]++;
+    if ((this.#count.reads + this.#count.writes) % SAVE_EVERY === 0) {
+      this.ctx.storage.kv.put("count", this.#count);
+      if (this.#count.reads + this.#count.writes === SAVE_EVERY) void this.ctx.storage.setAlarm((minute + 2) * MINUTE);
+    }
+    return true;
+  }
+  /** Nothing about a network is kept once its minute has passed. */
+  override async alarm() {
+    const minute = Math.floor(Date.now() / MINUTE);
+    if (this.#count.minute < minute) await this.ctx.storage.deleteAll();
+    else await this.ctx.storage.setAlarm((minute + 2) * MINUTE);
+  }
+}
+
+const tooFast = () => new UserError(429, "too_fast", "That's too many requests at once. Wait a minute and try again.", 60);
+/** Networks already refused this minute, so that a flood stops here and doesn't use up the Durable Object allowance. */
+const refused = new Set<string>();
+let refusedIn = 0;
+
+async function pass(env: Env, kind: keyof typeof PER_MINUTE, who: string) {
+  const minute = Math.floor(Date.now() / MINUTE);
+  if (refusedIn !== minute) refused.clear(), (refusedIn = minute);
+  const entry = `${kind} ${who}`;
+  if (refused.has(entry)) throw tooFast();
+  if (await env.GATES.get(env.GATES.idFromName(who)).enter(kind)) return;
+  if (refusedIn === minute) refused.add(entry);
+  throw tooFast();
 }
 
 const KEY_HEADER = "x-signalnote-key";
@@ -107,8 +153,9 @@ async function handle(request: Request, env: Env): Promise<Response> {
   // Cloudflare writes this header itself and discards one sent by the visitor.
   const who = network(request.headers.get("cf-connecting-ip") ?? "unknown");
   const reading = request.method === "GET" || request.method === "HEAD";
+  const kind = reading ? "reads" : "writes";
   const limit = reading ? env.REQUESTS : env.WRITES;
-  if (!(await limit.limit({ key: who })).success) throw new UserError(429, "too_fast", "That's too many requests at once. Wait a minute and try again.", 60);
+  if (!(await limit.limit({ key: who })).success) throw tooFast();
 
   if (url.pathname === "/api/v1/health") return Response.json({ ok: true });
   if (request.headers.has("upgrade")) throw new UserError(400, "no_sockets", "This API doesn't use web sockets.");
@@ -118,6 +165,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (!bearer && !reading && request.headers.get("origin") !== url.origin) throw new UserError(403, "other_site", "Send a key in the Authorization header.");
 
   if (url.pathname === "/api/v1/workspaces" && request.method === "POST") {
+    await pass(env, kind, who);
     await spend(env, "workspaces", 1, who);
     const { id, key } = newKey();
     await room(env, id).create(id, await hash(key));
@@ -131,6 +179,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (!key) throw new UserError(401, "no_key", "This needs a workspace key.");
   const id = workspaceOf(key);
   if (!id) throw new UserError(401, "wrong_key", "That isn't a SignalNote key. Keys start with sn_ and have two parts after it.");
+  await pass(env, kind, who);
 
   const headers = new Headers(request.headers);
   headers.delete("cookie");

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { DAY } from "../../../core/detect.ts";
 import type { NewMessage } from "../../../core/schemas.ts";
 import { remote, type Added } from "../client.ts";
-import { dateOrder, githubIssues, guessColumns, parseCsv, toMessages, type Columns, type DateOrder } from "../import.ts";
+import { batches, dateOrder, githubIssues, guessColumns, parseCsv, toMessages, type Columns, type DateOrder } from "../import.ts";
 import { Link, useTitle } from "../router.tsx";
 import { dayOf } from "../../../core/workspace.ts";
 import { Field, longDate, plural, Problem, useAction } from "../ui.tsx";
@@ -10,18 +10,13 @@ import { Field, longDate, plural, Problem, useAction } from "../ui.tsx";
 /** Sends messages in parts the server accepts, and adds up the answers. */
 export async function send(messages: NewMessage[], progress: (done: number) => void): Promise<Added> {
   const total: Added = { added: 0, already_here: 0, empty: 0 };
-  for (let i = 0; i < messages.length;) {
-    const part: NewMessage[] = [];
-    for (let size = 0; i < messages.length && part.length < 500; i++) {
-      size += messages[i]!.text.length * 2 + 300;
-      if (part.length && size > 1_200_000) break;
-      part.push(messages[i]!);
-    }
+  let done = 0;
+  for (const part of batches(messages)) {
     const result = await remote.add(part);
     total.added += result.added;
     total.already_here += result.already_here;
     total.empty += result.empty;
-    progress(i);
+    progress((done += part.length));
   }
   return total;
 }

@@ -141,3 +141,17 @@ export async function githubIssues(repo: string, since: string, fetcher: typeof 
   }
   return { messages, total };
 }
+
+/** Splits messages into parts the server accepts: at most 500 messages, and safely under its 1.5 MB limit once sent. */
+export function batches(messages: NewMessage[]): NewMessage[][] {
+  const parts: NewMessage[][] = [];
+  const encoder = new TextEncoder();
+  let size = Infinity;
+  for (const message of messages) {
+    const bytes = encoder.encode(JSON.stringify(message)).length + 1;
+    if (size + bytes > 1_400_000 || parts.at(-1)!.length === 500) parts.push([]), (size = 0);
+    parts.at(-1)!.push(message);
+    size += bytes;
+  }
+  return parts;
+}
