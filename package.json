@@ -1,22 +1,41 @@
 {
   "name": "signalnote",
-  "version": "1.0.0",
-  "description": "AI-powered feedback analysis agent for Cloudflare PM Intern Assignment",
-  "main": "src/index.ts",
-  "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "db:create": "wrangler d1 create signalnote-db",
-    "db:migrate": "wrangler d1 execute signalnote-db --file=migrations/0001_init.sql",
-    "db:migrate:local": "wrangler d1 execute signalnote-db --local --file=migrations/0001_init.sql",
-    "kv:create": "wrangler kv:namespace create SIGNALNOTE_KV"
-  },
-  "keywords": ["cloudflare", "workers", "ai", "feedback", "analytics"],
-  "author": "",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Finds the complaint that is new this week and shows every message behind it.",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "vite build && wrangler dev",
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "tsc",
+    "study": "tsx scripts/study.ts",
+    "check": "tsc && vitest run && vite build && wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "hono": "^5.0.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20240117.0",
-    "typescript": "^5.3.3",
-    "wrangler": "^3.24.0"
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

@@ -1,256 +1,60 @@
 # SignalNote
 
-AI-powered feedback analysis agent that aggregates noisy product feedback, detects meaningful volume changes, and generates decision-ready narratives with evidence so PMs can act quickly.
+SignalNote finds the complaint that is new this week in your app reviews, support tickets or GitHub issues, and shows every message behind it.
 
-**Cloudflare PM Intern Assignment**
+![Upgrading database, a signal found in K-9 Mail's reviews](docs/signal.png)
 
-## Key Insight
+The example runs on 1,560 real Google Play reviews of K-9 Mail. For the week ending 7 January 2017, just after version 5.200, SignalNote finds four themes. K-9 Mail's own changelog names three of them:
 
-PMs are drowning in scattered feedback. SignalNote doesn't just aggregate—it tells you **what changed**, **why it matters now**, and **what decision this forces**.
+| Found in reviews | In the changelog |
+| --- | --- |
+| Upgrading database | 5.201: "Fixed crash during database upgrade" |
+| Mark all as read | 5.200: "Ask for confirmation on 'mark all as read'" |
+| Zooming | 5.203: "Fixed bug with pinch to zoom gesture" |
+| Authentication failed | Nothing that names it |
 
-## Cloudflare Products Used
+## What makes it different
 
-| Product | Purpose | Justification |
-|---------|---------|---------------|
-| **Workers** | Host API + serve UI | Serverless, instant deploy, single entry point |
-| **D1** | Store feedback & narratives | Relational queries needed (joins, time ranges, aggregations) |
-| **KV** | Store baselines & config | Fast reads for detection thresholds, eventually consistent is fine |
-| **Workers AI** | Generate narratives | Native integration, no API keys, low latency |
+- **It knows what normal looks like.** A phrase has to come more often than in the 12 weeks before and make up a larger share of all messages, and the bar rises with the number of phrases checked. With the review dates shuffled, so that nothing really changes, it raises an alarm on 6.9% of days. The rule "at least 5, and twice the usual" does so on 22.8%. `npm run study` repeats the measurement.
+- **AI can't make up evidence.** Every claim in a brief needs a word-for-word quote from a named message. The server looks each one up, and removes claims it can't find. This holds for briefs from the website, the API and MCP.
+- **It follows up.** Log a fix, and SignalNote compares the messages before and after. It says they fell only if the pace and the share of all messages both dropped.
+- **It costs its owner nothing in AI.** Finding signals uses no AI. Briefs run on the visitor's own assistant, by copy and paste, over MCP, or with their own Claude or OpenAI key, which goes from their browser straight to that company.
 
-## Architecture
+## What it doesn't do
+
+It can't tell you why something broke. It groups messages by words, so two people who describe one bug differently can end up apart. It needs at least two weeks and 20 messages of history, works best in English, and sends no alerts.
+
+## How it's built
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                    Cloudflare Workers                           │
-│  ┌───────────────────────────────────────────────────────────┐ │
-│  │                   src/index.ts                            │ │
-│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────────┐  │ │
-│  │  │ GET /   │  │POST/api │  │POST/api │  │ GET/api     │  │ │
-│  │  │  (UI)   │  │/feedback│  │/detect  │  │ /narratives │  │ │
-│  │  └────┬────┘  └────┬────┘  └────┬────┘  └──────┬──────┘  │ │
-│  └───────┼────────────┼───────────┼───────────────┼─────────┘ │
-│          │            │           │               │            │
-│  ┌───────▼────────────▼───────────▼───────────────▼─────────┐ │
-│  │                    Bindings Layer                         │ │
-│  │  ┌─────────┐  ┌─────────┐  ┌─────────────────────────┐   │ │
-│  │  │   D1    │  │   KV    │  │      Workers AI         │   │ │
-│  │  │Database │  │ Store   │  │ (@cf/meta/llama-3.1-8b) │   │ │
-│  │  └─────────┘  └─────────┘  └─────────────────────────┘   │ │
-│  └───────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────┘
+core/      Detection, statistics, quote checking and the workspace rules. Plain TypeScript with no I/O.
+server/    Cloudflare Worker: keys, limits, REST API and MCP server.
+web/       React site. The example runs core/ in the browser, so it needs no server.
+test/      Unit tests, and tests against the real Worker runtime.
+scripts/   The false alarm study.
 ```
 
-## Quick Start
+- Each workspace is one Durable Object with its own SQLite database, so one customer's messages are never in the same database as another's. All its work runs there too, because a free Worker gets only 10 ms of processor time.
+- A key is `sn_<workspace>_<secret>`. The first part finds the workspace, and only a hash of the whole key is stored. The browser keeps it in an HttpOnly cookie, and changes made with that cookie must come from the site itself.
+- Requests are limited for each network before any storage is touched. New workspaces and messages also have daily limits for everyone together, so heavy use pauses the site and never bills.
+- Workspaces nobody opens for 90 days delete themselves.
 
-### 1. Install Dependencies
+## Run it
+
+Needs Node 22.13 or newer.
 
 ```bash
-cd signalnote
 npm install
+npm run dev      # http://localhost:8787
+npm test
 ```
 
-### 2. Create Cloudflare Resources
+To put it online on your own free Cloudflare account, run `npm run build` and then `npx wrangler deploy`. It needs no secrets.
 
-```bash
-# Create D1 database
-npx wrangler d1 create signalnote-db
-# Copy the database_id to wrangler.toml
+## The example data
 
-# Create KV namespace
-npx wrangler kv:namespace create SIGNALNOTE_KV
-# Copy the id to wrangler.toml
-```
+The reviews are from [Android Apps and User Feedback](https://github.com/sealuzh/user_quality) by Giovanni Grano, Andrea Di Sorbo, Sebastiano Panichella and colleagues at the University of Zurich and the University of Sannio. They contain no reviewer names. Release dates and changelog lines are from the [K-9 Mail repository](https://github.com/k9mail/k-9). SignalNote is not connected to either project. The MIT licence covers the code, not these reviews.
 
-### 3. Update wrangler.toml
+## History
 
-Replace `YOUR_D1_DATABASE_ID` and `YOUR_KV_NAMESPACE_ID` with the actual IDs from step 2.
-
-### 4. Run Migrations
-
-```bash
-# For local development
-npx wrangler d1 execute signalnote-db --local --file=migrations/0001_init.sql
-
-# For production
-npx wrangler d1 execute signalnote-db --file=migrations/0001_init.sql
-```
-
-### 5. Local Development
-
-```bash
-npx wrangler dev
-```
-
-Visit `http://localhost:8787`
-
-### 6. Deploy
-
-```bash
-npx wrangler deploy
-```
-
-## API Endpoints
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/` | GET | UI page |
-| `/api/health` | GET | Health check with binding status |
-| `/api/seed` | POST | Seed mock data (65 feedback items) |
-| `/api/feedback` | POST | Ingest single feedback item |
-| `/api/detect` | POST | Run detection + generate narratives |
-| `/api/narratives` | GET | List narratives with evidence |
-
-### Example: Ingest Feedback
-
-```bash
-curl -X POST https://signalnote.YOUR_SUBDOMAIN.workers.dev/api/feedback \
-  -H "Content-Type: application/json" \
-  -d '{"source": "support", "product_area": "billing", "text": "I was charged twice!"}'
-```
-
-## How It Works
-
-### 1. Data Ingestion
-Feedback items are ingested via `/api/feedback` or seeded with mock data via `/api/seed`. Each item has:
-- `source`: support, discord, github, twitter, email
-- `product_area`: onboarding, billing, security, performance
-- `text`: The actual feedback content
-
-### 2. Change Detection
-When `/api/detect` is called:
-1. For each product area, count feedback in the last 24 hours
-2. Compare to the 7-day average (baseline)
-3. If count >= 5 AND ratio >= 2x baseline, it's a "spike"
-4. Thresholds are configurable in KV (`config:thresholds`)
-
-### 3. Narrative Generation
-For detected changes:
-1. Gather evidence (feedback items from the spike)
-2. Send to Workers AI (Llama 3.1 8B) with a structured prompt
-3. AI returns JSON with: what_changed, why_now, who_impacted, possible_causes, decision, confidence
-4. Store in D1 with linked evidence
-
-### 4. UI Display
-The UI shows:
-- Confidence-coded badges (high=red, medium=yellow, low=blue)
-- Metrics (24h count, 7d avg, spike ratio)
-- Expandable evidence section
-- Actionable decision recommendation
-
-## Database Schema
-
-```sql
--- Feedback items from various sources
-CREATE TABLE feedback (
-    id TEXT PRIMARY KEY,
-    source TEXT NOT NULL,
-    product_area TEXT NOT NULL,
-    text TEXT NOT NULL,
-    sentiment TEXT,
-    created_at TEXT NOT NULL
-);
-
--- Generated narratives
-CREATE TABLE narratives (
-    id TEXT PRIMARY KEY,
-    product_area TEXT NOT NULL,
-    window_start TEXT NOT NULL,
-    window_end TEXT NOT NULL,
-    change_type TEXT NOT NULL,
-    narrative_json TEXT NOT NULL,
-    narrative_text TEXT NOT NULL,
-    confidence TEXT NOT NULL,
-    metrics_json TEXT,
-    created_at TEXT NOT NULL
-);
-
--- Link narratives to evidence
-CREATE TABLE narrative_evidence (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    narrative_id TEXT NOT NULL,
-    feedback_id TEXT NOT NULL
-);
-```
-
-## Mock Data
-
-The seed endpoint creates 65 feedback items distributed as:
-
-| Product Area | Days 1-6 | Day 7 (spike) | Total |
-|--------------|----------|---------------|-------|
-| billing | 8 | 15 | 23 |
-| onboarding | 10 | 2 | 12 |
-| security | 12 | 3 | 15 |
-| performance | 12 | 3 | 15 |
-
-This ensures billing will be detected as a spike (15 items in 24h vs ~1.3/day baseline).
-
-## Friction Log
-
-See [FRICTION_LOG.md](./FRICTION_LOG.md) for detailed notes on issues encountered during development.
-
-### Summary of Key Friction Points
-
-1. **D1 Local vs Remote Sync**: Local D1 development requires separate migrations
-2. **Workers AI Response Parsing**: Responses may be wrapped in markdown code blocks
-3. **KV Type Inference**: TypeScript requires explicit generic types for KV.get()
-4. **Binding Verification**: No built-in way to verify bindings at deploy time
-
-## Product Insights
-
-### Insight 1: D1 Migration Workflow Needs Streamlining
-
-**Problem:** Running migrations requires separate commands for local and production, and there's no automatic sync. First-time developers often forget to run migrations in both environments, leading to confusing "table not found" errors.
-
-**Suggestion:** Add a `wrangler d1 migrate` command that automatically detects environment (local vs remote) and applies pending migrations. Include a `--sync` flag to apply to both simultaneously.
-
----
-
-### Insight 2: Workers AI Response Format Inconsistency
-
-**Problem:** The Workers AI sometimes returns JSON wrapped in markdown code blocks (```json...```), sometimes plain JSON. This requires defensive parsing in every application that uses structured output.
-
-**Suggestion:** Add a `response_format: "json"` option to the AI binding that guarantees clean JSON output, similar to OpenAI's JSON mode. This would eliminate boilerplate parsing code.
-
----
-
-### Insight 3: KV + D1 Binding Setup Could Be More Guided
-
-**Problem:** Setting up multiple bindings requires multiple CLI commands, manual ID copying, and wrangler.toml editing. Easy to miss a step or copy the wrong ID.
-
-**Suggestion:** Add an interactive `wrangler init` mode that asks "Do you need a database? KV storage? AI?" and automatically creates resources and updates wrangler.toml.
-
----
-
-### Insight 4: Local Development Type Safety Gap
-
-**Problem:** TypeScript types for `Env` bindings are manually maintained. If wrangler.toml changes, the types can drift. No compile-time verification that bindings match.
-
-**Suggestion:** Generate `Env` types automatically from wrangler.toml. A `wrangler types` command could output a TypeScript definition file that stays in sync with configuration.
-
----
-
-### Insight 5: Dashboard Could Surface Binding Health
-
-**Problem:** When a Worker fails due to a missing or misconfigured binding, you have to check logs. The dashboard doesn't show binding health or configuration status.
-
-**Suggestion:** Add a "Bindings" tab in the Worker dashboard showing each binding's status, last accessed time, and configuration. Flag any bindings that haven't been used or appear misconfigured.
-
-## File Structure
-
-```
-signalnote/
-├── src/
-│   └── index.ts          # Main Worker (all routes + UI)
-├── migrations/
-│   └── 0001_init.sql     # D1 schema
-├── wrangler.toml         # Bindings config
-├── package.json
-├── tsconfig.json
-├── README.md             # This file
-└── FRICTION_LOG.md       # Development friction notes
-```
-
-## License
-
-MIT
+The first version was built in January 2026 for a Cloudflare product manager internship assignment. It counted messages in four fixed categories, using made-up sample feedback. This is a new application with the same goal.
