@@ -13,6 +13,7 @@
     "build": "vite build",
     "test": "vitest run",
     "typecheck": "tsc",
+    "map": "tsx scripts/map.ts",
     "study": "tsx scripts/study.ts",
     "check": "tsc && vitest run && vite build && wrangler deploy --dry-run"
   },

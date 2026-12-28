@@ -24,20 +24,24 @@ The example runs on 1,560 real Google Play reviews of K-9 Mail. For the week end
 
 It can't tell you why something broke. It groups messages by words, so two people who describe one bug differently can end up apart. It needs at least two weeks and 20 messages of history, works best in English, and sends no alerts.
 
-## How it's built
+## Architecture
+
+<a href="docs/architecture/README.md">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/map-dark.svg">
+    <img alt="Map of SignalNote's parts and the decisions behind them" src="docs/architecture/map-light.svg">
+  </picture>
+</a>
+
+Each dot is a note in [`docs/architecture`](docs/architecture/README.md), which also opens as an Obsidian vault. Good places to start: [the requests that matter most](docs/architecture/flows.md), [security](docs/architecture/security.md), and [why finding signals uses no AI](docs/architecture/decisions/no-ai-to-detect.md).
 
 ```
 core/      Detection, statistics, quote checking and the workspace rules. Plain TypeScript with no I/O.
 server/    Cloudflare Worker: keys, limits, REST API and MCP server.
 web/       React site. The example runs core/ in the browser, so it needs no server.
 test/      Unit tests, and tests against the real Worker runtime.
-scripts/   The false alarm study.
+scripts/   The false alarm study and the architecture map.
 ```
-
-- Each workspace is one Durable Object with its own SQLite database, so one customer's messages are never in the same database as another's. All its work runs there too, because a free Worker gets only 10 ms of processor time.
-- A key is `sn_<workspace>_<secret>`. The first part finds the workspace, and only a hash of the whole key is stored. The browser keeps it in an HttpOnly cookie, and changes made with that cookie must come from the site itself.
-- Requests are limited for each network before any storage is touched. New workspaces and messages also have daily limits for everyone together, so heavy use pauses the site and never bills.
-- Workspaces nobody opens for 90 days delete themselves.
 
 ## Run it
 

@@ -1,0 +1,20 @@
+---
+title: Website
+layer: web
+files: [web/src/main.tsx, web/src/client.ts, web/src/import.ts, web/src/ui.tsx, web/src/pages/signal.tsx, web/public/_headers]
+---
+# Website
+
+A React site served as static files, so opening a page costs no server time.
+
+Every page is written against one interface, `Client`. The same screens run on two versions of it: one that calls the [REST API](rest-api.md) through the [entrance](entrance.md), and one that runs the [example](example.md) inside the browser.
+
+CSV files and GitHub issues are read in the browser too. The page sends messages in batches of at most 500, measured by the bytes they take up once sent.
+
+[Briefs](briefs.md) written with a visitor's own Claude or OpenAI key go from this page straight to that company. The key lives in the page's memory and is gone after a reload.
+
+## How it fails
+
+- **A date can't be read, or doesn't exist.** The row is skipped and counted, so the person sees how many were left out.
+- **An import stops halfway.** Messages already sent stay. Each has an ID made from its content, so importing the file again adds only the rest.
+- **The security policy blocks a request.** The page may connect only to itself, GitHub, Anthropic and OpenAI. A new service has to be added to `_headers` first.

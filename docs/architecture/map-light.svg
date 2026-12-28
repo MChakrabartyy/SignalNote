@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Map of SignalNote's parts and the decisions behind them" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="1200" height="720" rx="8" fill="#ffffff"/>
+<g stroke="#ced4da" stroke-width="1.5">
+<line x1="617" y1="200" x2="543" y2="50"/>
+<line x1="617" y1="200" x2="767" y2="387"/>
+<line x1="543" y1="50" x2="519" y2="309"/>
+<line x1="543" y1="50" x2="472" y2="176"/>
+<line x1="110" y1="209" x2="274" y2="228"/>
+<line x1="110" y1="209" x2="183" y2="359"/>
+<line x1="1090" y1="335" x2="914" y2="312"/>
+<line x1="1090" y1="335" x2="1045" y2="180"/>
+<line x1="700" y1="565" x2="739" y2="251"/>
+<line x1="700" y1="565" x2="654" y2="401"/>
+<line x1="276" y1="610" x2="366" y2="415"/>
+<line x1="767" y1="387" x2="654" y2="401"/>
+<line x1="914" y1="312" x2="887" y2="510"/>
+<line x1="914" y1="312" x2="1045" y2="180"/>
+<line x1="274" y1="228" x2="183" y2="359"/>
+<line x1="274" y1="228" x2="366" y2="415"/>
+<line x1="274" y1="228" x2="472" y2="176"/>
+<line x1="739" y1="251" x2="654" y2="401"/>
+<line x1="914" y1="312" x2="739" y2="251"/>
+<line x1="183" y1="359" x2="366" y2="415"/>
+<line x1="519" y1="309" x2="492" y2="447"/>
+<line x1="519" y1="309" x2="654" y2="401"/>
+<line x1="617" y1="200" x2="519" y2="309"/>
+<line x1="492" y1="447" x2="654" y2="401"/>
+<line x1="492" y1="447" x2="472" y2="176"/>
+<line x1="739" y1="251" x2="472" y2="176"/>
+<line x1="617" y1="200" x2="472" y2="176"/>
+<line x1="914" y1="312" x2="654" y2="401"/>
+<line x1="887" y1="510" x2="654" y2="401"/>
+<line x1="617" y1="200" x2="654" y2="401"/>
+<line x1="492" y1="447" x2="366" y2="415"/>
+<line x1="519" y1="309" x2="366" y2="415"/>
+<line x1="654" y1="401" x2="366" y2="415"/>
+</g>
+<circle cx="617" cy="200" r="16.0" fill="#2b8a3e"/>
+<circle cx="543" cy="50" r="9.8" fill="#868e96"/>
+<circle cx="110" cy="209" r="8.2" fill="#868e96"/>
+<circle cx="1090" cy="335" r="8.2" fill="#868e96"/>
+<circle cx="700" cy="565" r="8.2" fill="#868e96"/>
+<circle cx="276" cy="610" r="6.6" fill="#868e96"/>
+<circle cx="767" cy="387" r="8.2" fill="#868e96"/>
+<circle cx="914" cy="312" r="16.0" fill="#2b8a3e"/>
+<circle cx="274" cy="228" r="14.4" fill="#c92a2a"/>
+<circle cx="739" cy="251" r="14.4" fill="#0b7285"/>
+<circle cx="183" cy="359" r="12.8" fill="#c92a2a"/>
+<circle cx="519" cy="309" r="16.0" fill="#5f3dc4"/>
+<circle cx="887" cy="510" r="11.2" fill="#2b8a3e"/>
+<circle cx="492" cy="447" r="14.4" fill="#5f3dc4"/>
+<circle cx="1045" cy="180" r="11.2" fill="#2b8a3e"/>
+<circle cx="472" cy="176" r="16.0" fill="#0b7285"/>
+<circle cx="654" cy="401" r="22.4" fill="#2b8a3e"/>
+<circle cx="366" cy="415" r="17.6" fill="#5f3dc4"/>
+<g font-size="16" fill="#212529" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">
+<text x="617" y="235" font-weight="600">Briefs</text>
+<text x="543" y="75" font-size="13" fill="#5c636a">Bring your own AI</text>
+<text x="110" y="232" font-size="13" fill="#5c636a">Count requests exactly</text>
+<text x="1090" y="358" font-size="13" fill="#5c636a">No AI to detect</text>
+<text x="700" y="588" font-size="13" fill="#5c636a">One core, two places</text>
+<text x="276" y="632" font-size="13" fill="#5c636a">One database each</text>
+<text x="767" y="410" font-size="13" fill="#5c636a">Quotes or nothing</text>
+<text x="914" y="347" font-weight="600">Detection</text>
+<text x="274" y="261" font-weight="600">Entrance</text>
+<text x="739" y="284" font-weight="600">Example</text>
+<text x="183" y="391" font-weight="600">Limits</text>
+<text x="519" y="344" font-weight="600">MCP server</text>
+<text x="887" y="540" font-weight="600">Reading text</text>
+<text x="492" y="480" font-weight="600">REST API</text>
+<text x="1045" y="210" font-weight="600">Statistics</text>
+<text x="472" y="211" font-weight="600">Website</text>
+<text x="654" y="442" font-weight="600">Workspace rules</text>
+<text x="366" y="452" font-weight="600">Workspace</text>
+</g>
+<circle cx="210" cy="692" r="6" fill="#0b7285"/><text x="224" y="697" text-anchor="start" font-size="14" fill="#5c636a">In the browser</text>
+<circle cx="385" cy="692" r="6" fill="#c92a2a"/><text x="399" y="697" text-anchor="start" font-size="14" fill="#5c636a">At the edge</text>
+<circle cx="560" cy="692" r="6" fill="#5f3dc4"/><text x="574" y="697" text-anchor="start" font-size="14" fill="#5c636a">In each workspace</text>
+<circle cx="735" cy="692" r="6" fill="#2b8a3e"/><text x="749" y="697" text-anchor="start" font-size="14" fill="#5c636a">Core, no I/O</text>
+<circle cx="910" cy="692" r="6" fill="#868e96"/><text x="924" y="697" text-anchor="start" font-size="14" fill="#5c636a">Decisions</text>
+</svg>
