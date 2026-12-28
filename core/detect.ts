@@ -139,16 +139,23 @@ function measure(all: Message[], asOf: number, options: Options, held?: Set<stri
       .sort((x, y) => x.p - y.p || y.set.size - x.set.size || (x.term < y.term ? -1 : 1));
     const lead = left[0];
     if (!lead) break;
-    const messages = new Set(lead.set);
+    let messages = lead.set;
+    let earlier = then.get(lead.term) ?? new Set<Message>();
+    let p = lead.p;
     const group = [lead];
     for (const other of left.slice(1)) {
       const shared = [...other.set].filter((m) => messages.has(m)).length;
       if (shared / other.set.size < 0.6) continue;
+      // Phrases that come together now may have come apart before, so the whole theme has to be a rise too.
+      const joined = new Set([...messages, ...other.set]);
+      const joinedEarlier = new Set([...earlier, ...(then.get(other.term) ?? [])]);
+      const joinedP = surprise(joined.size, joinedEarlier.size, recent.length - taken.size);
+      if (!passes(lead.term, joinedP)) continue;
       group.push(other);
-      other.set.forEach((m) => messages.add(m));
+      [messages, earlier, p] = [joined, joinedEarlier, joinedP];
     }
     messages.forEach((m) => taken.add(m));
-    report.signals.push(describe(group.map((g) => g.term), lead.term, [...messages], usual, options, usualDays, lead.p));
+    report.signals.push(describe(group.map((g) => g.term), lead.term, [...messages], usual, options, usualDays, p));
     open = left.filter((c) => !group.includes(c));
   }
   report.signals.sort((x, y) => y.recent - x.recent || x.pValue - y.pValue);

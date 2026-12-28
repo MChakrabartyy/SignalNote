@@ -91,6 +91,17 @@ describe("detection", () => {
   });
 });
 
+it("doesn't call a theme new when its phrases only used to come apart", () => {
+  const words = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot"];
+  const all = [
+    ...Array.from({ length: 840 }, (_, i) => message(words[i % 6]!, i % 84, `old${i}`)),
+    ...Array.from({ length: 100 }, (_, i) => message(i < 30 ? words.join(" ") : "Lovely colours", 84 + (i % 7), `new${i}`)),
+  ];
+  const { signals } = detect(all, START + 90.5 * DAY);
+  expect(signals.length).toBeGreaterThan(0);
+  for (const s of signals) expect(s.recent).toBeGreaterThan(s.expected);
+});
+
 describe("checking a fix", () => {
   const about = (days: number[], text = "Login fails") => days.map((d, i) => message(text, d, `${text} ${d} ${i}`));
   const rest = about(Array.from({ length: 60 }, (_, i) => i), "Lovely colours");
