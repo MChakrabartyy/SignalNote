@@ -1,4 +1,4 @@
-import { useDeferredValue, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Client } from "../client.ts";
 import { useTitle } from "../router.tsx";
 import { Failed, Field, MessageItem, plural, useLoad } from "../ui.tsx";
@@ -7,12 +7,13 @@ export function Messages({ client }: { client: Client }) {
   useTitle("Messages");
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(50);
-  const q = useDeferredValue(query.trim());
-  const { data, error, reload } = useLoad(async () => {
-    // Wait until typing pauses, so a workspace isn't asked for every letter.
-    if (client.base === "/app" && q) await new Promise((resolve) => setTimeout(resolve, 250));
-    return client.search(q, limit);
-  }, `${client.base} ${limit} ${q}`);
+  // Search once typing pauses, so a workspace isn't asked for every letter.
+  const [q, setQ] = useState("");
+  useEffect(() => {
+    const timer = setTimeout(() => setQ(query.trim()), client.base === "/app" ? 250 : 0);
+    return () => clearTimeout(timer);
+  }, [query, client]);
+  const { data, error, reload } = useLoad(() => client.search(q, limit), `${client.base} ${limit} ${q}`);
   return (
     <>
       <header className="page-head"><h1>Messages</h1></header>
