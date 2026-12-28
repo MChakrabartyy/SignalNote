@@ -4,7 +4,8 @@ import { realDay } from "../../core/text.ts";
 /** Reads a CSV file, including quoted cells with commas, quotes and line breaks. */
 export function parseCsv(text: string): string[][] {
   const source = text.replace(/^\uFEFF/, "");
-  const head = source.slice(0, source.search(/\r|\n|$/));
+  // The first row without its quoted cells, which can hold any of these characters and line breaks too.
+  const head = source.slice(0, 20_000).replace(/"[^"]*("|$)/g, "").split(/[\r\n]/, 1)[0]!;
   const separator = [",", ";", "\t"].toSorted((a, b) => head.split(b).length - head.split(a).length)[0]!;
   const rows: string[][] = [];
   let row: string[] = [];
