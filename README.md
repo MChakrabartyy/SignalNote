@@ -2,6 +2,8 @@
 
 SignalNote finds the complaint that is new this week in your app reviews, support tickets or GitHub issues, and shows every message behind it.
 
+**[Try it](https://signalnote-app.maniishaachakraborty.workers.dev)**, or [open the example](https://signalnote-app.maniishaachakraborty.workers.dev/example). Neither needs an account.
+
 ![Upgrading database, a signal found in K-9 Mail's reviews](docs/signal.png)
 
 The example runs on 1,560 real Google Play reviews of K-9 Mail. For the week ending 7 January 2017, just after version 5.200, SignalNote finds four themes. K-9 Mail's own changelog names three of them:
