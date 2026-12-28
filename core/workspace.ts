@@ -161,6 +161,13 @@ export class Workspace {
   removeSource(source: string) {
     this.#store.removeMessages(source);
     for (const repo of this.#store.list("source")) if (`GitHub ${repo.repo}` === source) this.#store.remove("source", repo.id);
+    // A brief may only quote messages that are still here.
+    const here = new Set(this.#all().map((m) => m.id));
+    for (const brief of this.#store.list("brief")) {
+      const claims = brief.claims.map((c) => ({ ...c, quotes: c.quotes.filter((q) => here.has(q.message_id)) })).filter((c) => c.quotes.length);
+      if (!claims.length) this.#store.remove("brief", brief.id);
+      else if (claims.flatMap((c) => c.quotes).length < brief.claims.flatMap((c) => c.quotes).length) this.#store.put("brief", { ...brief, claims });
+    }
   }
   followRepo(repo: string) {
     this.#store.put("source", { id: contentId(repo.toLowerCase()), repo, checkedAt: this.#now() });
