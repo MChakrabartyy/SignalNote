@@ -4,7 +4,7 @@ SignalNote finds the complaint that is new this week in your app reviews, suppor
 
 **[Try it](https://signalnote-app.maniishaachakraborty.workers.dev)**, or [open the example](https://signalnote-app.maniishaachakraborty.workers.dev/example). Neither needs an account.
 
-![Upgrading database, a signal found in K-9 Mail's reviews](docs/signal.png)
+![Did the fix work? 149 reviews drawn as cards in a stand, with the 13 about one bug turned to yellow](docs/home.png)
 
 The example runs on 1,560 real Google Play reviews of K-9 Mail. For the week ending 7 January 2017, just after version 5.200, SignalNote finds four themes. K-9 Mail's own changelog names three of them:
 
@@ -14,6 +14,8 @@ The example runs on 1,560 real Google Play reviews of K-9 Mail. For the week end
 | Mark all as read | 5.200: "Ask for confirmation on 'mark all as read'" |
 | Zooming | 5.203: "Fixed bug with pinch to zoom gesture" |
 | Authentication failed | Nothing that names it |
+
+![Upgrading database, a signal found in K-9 Mail's reviews](docs/signal.png)
 
 ## What makes it different
 

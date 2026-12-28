@@ -118,3 +118,11 @@ describe("asking an assistant", () => {
     expect(() => readDraft('{"claims":[]}')).toThrow(/missing something/);
   });
 });
+
+it("shows on the home page what the workspace finds in the same reviews", async () => {
+  const { homeWeek } = await import("../scripts/home.ts");
+  const { default: shown } = await import("../web/src/home-week.json");
+  expect(JSON.parse(JSON.stringify(homeWeek()))).toEqual(shown);
+  // The home page puts these three verdicts into words.
+  expect(Object.fromEntries(shown.fixes.map((f) => [f.id, f.outcome.verdict]))).toEqual({ databas: "unclear", "mark-read": "unclear", zoom: "fell" });
+});

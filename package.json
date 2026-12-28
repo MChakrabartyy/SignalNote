@@ -14,11 +14,13 @@
     "test": "vitest run",
     "typecheck": "tsc",
     "map": "tsx scripts/map.ts",
+    "home": "tsx scripts/home.ts",
     "study": "tsx scripts/study.ts",
     "check": "tsc && vitest run && vite build && wrangler deploy --dry-run"
   },
   "dependencies": {
-    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource-variable/reddit-sans": "^6.0.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^6.0.0",
     "@modelcontextprotocol/server": "^2.6.0",
     "hono": "^5.0.6",
     "react": "^19.3.1",

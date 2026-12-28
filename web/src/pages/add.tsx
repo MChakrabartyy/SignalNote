@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { DAY } from "../../../core/detect.ts";
 import type { NewMessage } from "../../../core/schemas.ts";
 import { remote, type Added } from "../client.ts";
@@ -99,6 +99,14 @@ function Csv() {
   const [state, setState] = useState("");
   const [result, setResult] = useState<Added>();
   const { busy, error, run, setError } = useAction();
+  const [over, setOver] = useState(false);
+  // A file dropped beside the box would otherwise open in the browser and lose the page.
+  useEffect(() => {
+    const stop = (event: DragEvent) => event.preventDefault();
+    addEventListener("dragover", stop);
+    addEventListener("drop", stop);
+    return () => { removeEventListener("dragover", stop); removeEventListener("drop", stop); };
+  }, []);
   const found = useMemo(() => (file && columns.date >= 0 ? dateOrder(file.rows, columns.date) : "not_slashed"), [file, columns.date]);
   const settled = found === "either" ? order : found === "not_slashed" ? "dmy" : found;
   const ready = useMemo(() => (file && settled && columns.date >= 0 ? toMessages(file.rows, columns, settled, source.trim() || "CSV") : undefined), [file, columns, settled, source]);
@@ -109,6 +117,7 @@ function Csv() {
     setOrder(undefined);
     setError(undefined);
     if (!chosen) return;
+    if (!/\.(csv|tsv|txt)$/i.test(chosen.name)) return setError("That isn't a CSV file. Export the spreadsheet as CSV first.");
     if (chosen.size > 20_000_000) return setError("That file is over 20 MB. Export a shorter period.");
     const rows = parseCsv(await chosen.text());
     if (rows.length < 2) return setError("That file has no rows under its header.");
@@ -131,7 +140,16 @@ function Csv() {
     <section>
       <h2>A spreadsheet</h2>
       <p>Export reviews or tickets as a CSV file with one message in each row and a date.</p>
-      <Field label="CSV file">{(id) => <input id={id} type="file" accept=".csv,.tsv,.txt,text/csv" onChange={(e) => void open(e.target.files?.[0])} />}</Field>
+      <div
+        className={over ? "drop over" : "drop"}
+        onDragOver={(e) => { e.preventDefault(); setOver(true); }}
+        onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOver(false); }}
+        onDrop={(e) => { e.preventDefault(); setOver(false); void open(e.dataTransfer.files[0]); }}
+      >
+        <Field label="CSV file" hint={over ? "Let go to read this file" : file ? `${file.name}, ${plural(file.rows.length - 1, "row")}` : "Choose a file or drop it here. CSV or TSV, up to 20 MB."}>
+          {(id) => <input id={id} type="file" accept=".csv,.tsv,.txt,text/csv" onChange={(e) => void open(e.target.files?.[0])} />}
+        </Field>
+      </div>
       {file && !result && (
         <form
           onSubmit={(event) => {

@@ -29,6 +29,15 @@ export function Method() {
       </div>
       <p>The second rule is what SignalNote's first version did, applied here to phrases over the same week. This is one app's reviews, so expect other numbers on yours. Some of what's left is vague: around the same release it also raises “Messages” and “Clear”, which are common words in an email app.</p>
 
+      <h2>What it can't do</h2>
+      <ul>
+        <li>It can't tell you why something broke. It shows who said what, and when it began.</li>
+        <li>It needs at least two weeks and 20 messages of history, and works better with twelve weeks.</li>
+        <li>It groups messages by their words. Two people who describe one bug differently can end up apart, and a message that only shares the word can slip in.</li>
+        <li>It works best in English.</li>
+        <li>It sends no alerts. You open it, or your assistant asks it.</li>
+      </ul>
+
       <h2>Did the fix work?</h2>
       <p>SignalNote compares messages about the theme before and after the date you give, for up to 56 days. It says messages fell only when the 95% range for the change in pace stays below one and the share of all messages fell too. Otherwise it says it isn't clear yet. A fall after a fix doesn't prove the fix caused it.</p>
 

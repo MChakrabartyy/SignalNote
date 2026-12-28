@@ -1,4 +1,5 @@
-import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+import "@fontsource-variable/reddit-sans/wght.css";
+import "@fontsource-variable/sofia-sans-extra-condensed/wght.css";
 import { Component, StrictMode, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { ApiError, example, remote, type Client } from "./client.ts";
@@ -72,14 +73,15 @@ function App() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <header className="top">
+      <header className="top"><div>
         <Link to="/" className="brand"><img src="/icon.svg" alt="" width="26" height="26" />SignalNote</Link>
-        <nav aria-label="Site">{link("/example", "Example")}{link("/method", "How it works")}{link("/developers", "Developers")}{link("/app", "Workspace")}</nav>
+        <nav aria-label="Site">{link("/example", "Example")}{link("/method", "How it works")}{link("/developers", "Developers")}{link("/app", "Workspace")}</nav></div>
       </header>
       <main id="main" tabIndex={-1}><Boundary key={pathname}><Page /></Boundary></main>
       <footer>
-        <span>Made by Manisha Chakraborty</span>
-        <a href="https://github.com/MChakrabartyy/SignalNote">Source on GitHub</a>
+        <p>Made by Manisha Chakraborty</p>
+        <p><a href="https://github.com/MChakrabartyy/SignalNote">Source on GitHub</a></p>
+        <p>Example reviews from <a href="https://github.com/sealuzh/user_quality">a University of Zurich dataset</a>. Not connected to K-9 Mail.</p>
       </footer>
     </>
   );

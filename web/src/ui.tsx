@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { DAY, reading, type Outcome } from "../../core/detect.ts";
 import { dayOf, type Release } from "../../core/workspace.ts";
 import type { Message } from "../../core/text.ts";
@@ -87,56 +87,49 @@ export function Copy({ text, children }: { text: string | (() => string); childr
   );
 }
 
-/** Every message on one theme as a square, stacked by day. Coloured squares are in the week being looked at. */
-export function Dots({ points, from, to, recentFrom, releases = [], tall = false, label }: { points: { at: number; text?: string }[]; from: number; to: number; recentFrom: number; releases?: Release[]; tall?: boolean; label: string }) {
+interface Point { at: number; id?: string }
+
+/** Messages on one theme as squares, stacked by day. Marked squares are in the week being looked at. With `pick`, a square opens its message. */
+export function Squares({ points, from, to, recentFrom, releases = [], label, pick }: { points: Point[]; from: number; to: number; recentFrom: number; releases?: Release[]; label: string; pick?: (id: string) => void }) {
+  const [at, setAt] = useState<string>();
+  const box = useRef<HTMLDivElement>(null);
   const start = Math.floor(from / DAY);
-  const days = Math.max(1, Math.round(to / DAY) - start);
-  const stacks = new Map<number, { at: number; text?: string }[]>();
-  for (const m of points) {
-    const day = Math.floor(m.at / DAY) - start;
-    if (day >= 0 && day < days) stacks.set(day, [...(stacks.get(day) ?? []), m]);
-  }
-  const highest = Math.max(tall ? 6 : 4, ...[...stacks.values()].map((s) => s.length));
-  const top = tall && releases.length ? 3 : 0;
-  const height = highest + top + 0.4;
-  const recentDay = recentFrom / DAY - start;
-  // Leave out a name that would run into the one before it.
-  let lastLabel = -Infinity;
-  const named = new Set(releases.filter((r) => {
-    const x = r.at / DAY - start;
-    if (x - lastLabel < 6) return false;
-    lastLabel = x;
-    return true;
-  }));
+  const days = Array.from({ length: Math.max(1, Math.round(to / DAY) - start) }, (_, i) => {
+    const day = (start + i) * DAY;
+    const here = (m: { at: number }) => m.at >= day && m.at < day + DAY;
+    return { day, points: points.filter(here), releases: releases.filter(here) };
+  });
+  const order = days.flatMap((d) => d.points.map((m) => m.id!));
+  const current = at && order.includes(at) ? at : days.find((d) => d.day >= recentFrom && d.points.length)?.points[0]?.id ?? order[0];
+  const keys = (event: KeyboardEvent) => {
+    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+    if (!step || !current) return;
+    event.preventDefault();
+    const next = order[(order.indexOf(current) + step + order.length) % order.length]!;
+    setAt(next);
+    box.current?.querySelector<HTMLElement>(`[data-id="${next}"]`)?.focus();
+  };
   return (
-    <svg className="dots" viewBox={`0 0 ${days} ${height}`} role="img" aria-label={label}>
-      <rect className="dots-week" x={recentDay} width={days - recentDay} y={top} height={highest + 0.2} />
-      <line className="dots-base" x1="0" x2={days} y1={height - 0.15} y2={height - 0.15} />
-      {tall && releases.map((r) => {
-        const x = Math.floor(r.at / DAY) - start + 0.5;
-        const right = x > 6;
+    <div className="squares" ref={box} role={pick ? "group" : "img"} aria-label={label} onKeyDown={pick && keys}>
+      {days.map((d, i) => {
+        const now = d.day >= recentFrom;
         return (
-          <g key={r.id} className="dots-release">
-            <line x1={x} x2={x} y1={named.has(r) ? 0.4 : top} y2={height - 0.15} />
-            {named.has(r) && <text x={right ? x - 0.5 : x + 0.5} y="2" textAnchor={right ? "end" : "start"}>{r.name}</text>}
-            <title>{`${r.name}, ${shortDate(r.at)}`}</title>
-          </g>
+          <span key={d.day} className={`squares-day${now ? " now" : ""}${days.length - i > 14 ? " far" : ""}`}>
+            {(days.length - 1 - i) % 7 === 0 && <span className="squares-date" aria-hidden="true">{shortDate(d.day)}</span>}
+            {d.points.map((m, n) => pick
+              ? <button key={m.id} data-id={m.id} className={now ? "square now" : "square"} tabIndex={m.id === current ? 0 : -1} aria-label={`Read message from ${shortDate(m.at)}`} onClick={() => { setAt(m.id); pick(m.id!); }} />
+              : <i key={n} className={now ? "square now" : "square"} />)}
+            {d.releases.length > 0 && <span className="squares-release">{d.releases.map((r) => r.name).join(", ")}</span>}
+          </span>
         );
       })}
-      {[...stacks].flatMap(([day, stack]) =>
-        stack.map((m, i) => (
-          <rect key={`${day} ${i}`} className={m.at >= recentFrom ? "dot now" : "dot"} x={day + 0.1} y={height - 0.3 - (i + 1) * 0.98} width="0.8" height="0.8">
-            {m.text && <title>{`${shortDate(m.at)}: ${m.text.slice(0, 140)}`}</title>}
-          </rect>
-        )),
-      )}
-    </svg>
+    </div>
   );
 }
 
 const Stars = ({ value }: { value: number }) => <span aria-label={`${number(value)} out of 5 stars`}>{number(value)}★</span>;
 
-/** A message, with the words that put it in the signal in bold and any checked quotes highlighted. */
+/** A message, with the words that put it in the signal highlighted and any checked quotes underlined. */
 export function MessageItem({ message, terms = [], quotes = [], active = false }: { message: Message; terms?: string[]; quotes?: string[]; active?: boolean }) {
   const ref = useRef<HTMLLIElement>(null);
   useEffect(() => {
@@ -165,7 +158,7 @@ function marked(message: Message, terms: string[], quotes: string[]): ReactNode[
     if (!words) continue;
     for (let i = lower.indexOf(words); i >= 0; i = lower.indexOf(words, i + words.length)) style.fill(1, i, i + words.length);
   }
-  // A space between two bold words is bold too.
+  // A space between two highlighted words is highlighted too.
   for (let i = 1; i < text.length - 1; i++) if (text[i] === " " && style[i - 1] && style[i + 1]) style[i] = 1;
   for (const quote of quotes) {
     const i = lower.indexOf(quote.toLowerCase());
@@ -177,7 +170,7 @@ function marked(message: Message, terms: string[], quotes: string[]): ReactNode[
     while (j < text.length && style[j] === style[i]) j++;
     const part = text.slice(i, j);
     const kind = style[i]!;
-    out.push(kind & 2 ? <mark key={i}>{kind & 1 ? <b>{part}</b> : part}</mark> : kind ? <b key={i}>{part}</b> : part);
+    out.push(kind ? <mark key={i} className={["", "", "cited", "cited both"][kind]}>{part}</mark> : part);
     i = j;
   }
   return out;

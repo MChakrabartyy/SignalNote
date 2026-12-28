@@ -1,7 +1,7 @@
 ---
 title: Example
 layer: web
-files: [web/src/example.ts, web/public/example/k9.json, scripts/study.ts]
+files: [web/src/example.ts, web/public/example/k9.json, scripts/study.ts, scripts/home.ts, web/src/home-week.json]
 ---
 # Example
 

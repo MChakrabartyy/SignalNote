@@ -1,0 +1,1153 @@
+{
+ "day": "2017-01-07",
+ "recentFrom": 1483228800000,
+ "usualFrom": 1475971200000,
+ "recentTotal": 149,
+ "usual": 17.833333333333332,
+ "themes": [
+  {
+   "id": "mark-read",
+   "label": "Mark all as read",
+   "terms": [
+    "mark read",
+    "read"
+   ],
+   "recent": 15,
+   "expected": 0.5833333333333333,
+   "times": [
+    1483185600000,
+    1483185600000,
+    1483012800000,
+    1478865600000,
+    1476705600000,
+    1476705600000,
+    1476014400000,
+    1483790400000,
+    1483790400000,
+    1483790400000,
+    1483531200000,
+    1483444800000,
+    1483358400000,
+    1483358400000,
+    1483358400000,
+    1483272000000,
+    1483272000000,
+    1483704000000,
+    1483704000000,
+    1483704000000,
+    1483272000000,
+    1483272000000
+   ],
+   "ids": [
+    "07a88q0tl3n",
+    "1u1a4abmycc",
+    "227zbv4ff4g",
+    "13rv6am4m3l",
+    "1tsb74onn99",
+    "1mk0ta2wdth",
+    "23qj3wn42ii",
+    "291sttazj0d",
+    "1u0cvva0otj",
+    "2dgh0yl99x2",
+    "1eu3in01hww",
+    "1t3tvbq0v74",
+    "28jfer5zant",
+    "0c0hsild5bl",
+    "1zdvigs3pca"
+   ]
+  },
+  {
+   "id": "databas",
+   "label": "Upgrading database",
+   "terms": [
+    "databas",
+    "upgrad"
+   ],
+   "recent": 13,
+   "expected": 0.25,
+   "times": [
+    1483185600000,
+    1482926400000,
+    1477656000000,
+    1483617600000,
+    1483531200000,
+    1483358400000,
+    1483358400000,
+    1483358400000,
+    1483272000000,
+    1483272000000,
+    1483272000000,
+    1483704000000,
+    1483617600000,
+    1483444800000,
+    1483272000000,
+    1483272000000
+   ],
+   "ids": [
+    "081xm0zgcv0",
+    "18mcsfwvtmc",
+    "06hfwtnjjdn",
+    "1a9enpdzyxd",
+    "2fgd3nw1t8y",
+    "0fpxp5huw5w",
+    "0wsfnhk7o68",
+    "2cb5iy7jck4",
+    "21d08gwcyk4",
+    "1ankmp23mvj",
+    "0wbtq0vqhu8",
+    "0ruhjih1sgm",
+    "2duz3d2jc8j"
+   ]
+  },
+  {
+   "id": "zoom",
+   "label": "Zooming",
+   "terms": [
+    "zoom"
+   ],
+   "recent": 9,
+   "expected": 0.3333333333333333,
+   "times": [
+    1483185600000,
+    1482840000000,
+    1482148800000,
+    1478174400000,
+    1483790400000,
+    1483704000000,
+    1483617600000,
+    1483617600000,
+    1483617600000,
+    1483617600000,
+    1483444800000,
+    1483444800000,
+    1483272000000
+   ],
+   "ids": [
+    "0d9gd0gr80a",
+    "0bjm85cu6s6",
+    "137klyeb12o",
+    "1e3ffgbqiig",
+    "1emvdwjghol",
+    "1ulo4f2reci",
+    "00ozwi3c3dp",
+    "0rmbwma1t76",
+    "1qqrtfyvwf7"
+   ]
+  },
+  {
+   "id": "authentic",
+   "label": "Authentication failed",
+   "terms": [
+    "authentic"
+   ],
+   "recent": 7,
+   "expected": 0.08333333333333333,
+   "times": [
+    1483185600000,
+    1483704000000,
+    1483531200000,
+    1483444800000,
+    1483444800000,
+    1483272000000,
+    1483272000000,
+    1483272000000
+   ],
+   "ids": [
+    "0x0wlgrc78k",
+    "24o4vyylbae",
+    "145iiys6vi3",
+    "177t376ffrb",
+    "0718f2zaj4u",
+    "0q1ywhx3uxx",
+    "17qe68wa3zc"
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "id": "0jjnmrzsdxg",
+   "at": 1483272000000,
+   "rating": 1,
+   "text": "5.20 is a VERY bad update Update 5.20 in removing APG compatibility has destroyed a great app. APG allowed me to encrypt to ANY key. Openkeychain only allows encryption to registered aliases and 5.20 only allows ONE key to be set. PLEASE bring back APG option. Now have to use 5.01 from Fdroid."
+  },
+  {
+   "id": "0wsfnhk7o68",
+   "at": 1483272000000,
+   "rating": 1,
+   "text": "Been good til now I've been using this app for a couple of years with only minimal problems until today. Current update has it locked up in \"upgrading database\" state. Completely useless now.\""
+  },
+  {
+   "id": "2cb5iy7jck4",
+   "at": 1483272000000,
+   "rating": 1,
+   "text": "Database upgrade fails Can't access any emails or make backups thanks to latest update."
+  },
+  {
+   "id": "2duz3d2jc8j",
+   "at": 1483272000000,
+   "rating": 1,
+   "text": "Dev has lost the plot. Using too much storage and the database update did not finish even overnight."
+  },
+  {
+   "id": "0ruhjih1sgm",
+   "at": 1483272000000,
+   "rating": 1,
+   "text": "Last update disabled my mail Since the last update my mail continually says it is updating the database for my account as though it is stuck in a loop. I've lost (at least for now) all of my email."
+  },
+  {
+   "id": "0718f2zaj4u",
+   "at": 1483272000000,
+   "rating": 1,
+   "text": "Stupid update Authentication failed for all Gmail accounts"
+  },
+  {
+   "id": "0fpxp5huw5w",
+   "at": 1483272000000,
+   "rating": 1,
+   "text": "Terrible update! Thanks guys now stuck in endless database upgrade hell. Guess I'll have to find another app."
+  },
+  {
+   "id": "17qe68wa3zc",
+   "at": 1483272000000,
+   "rating": 1,
+   "text": "Used to be Great Was great until the update caused Authentication failed notifications even when password reentered. Will put back to 5 stars when it's fixed as it really WAS a great app for multiple emails. Can save to SD card. Can set to auto sync or you can just manually check mail. Best I've found by far. Have been using it for ages now....until this rubbish update. If not fixed will delete. Please fix :)"
+  },
+  {
+   "id": "29a2kxu67io",
+   "at": 1483272000000,
+   "rating": 2,
+   "text": "Auth Failed The new update always gives me auth fail for gmail..."
+  },
+  {
+   "id": "0a0f9ijqniw",
+   "at": 1483272000000,
+   "rating": 2,
+   "text": "Set up still a mess! 2017 UPDATE (original review 2013) - For approx' 5 years I've used K9 as my main email client. The setup is still a problem complete hit or miss. Hours are spent on forums trying to find the correct settings for accounts to work correctly. The auto settings used by the app simply do not access accounts (Yahoo!) correctly. The best app ONCE SETUP but setup really makes this awful."
+  },
+  {
+   "id": "1u0cvva0otj",
+   "at": 1483272000000,
+   "rating": 2,
+   "text": "Stupid update The ability to mark all as read quickly was the star feature of this app. As others have said to change it and not let the user choose when you already have an interactions menu is just dim I'll give it a week before I move to another program and stop recommending this to my clients."
+  },
+  {
+   "id": "0q1ywhx3uxx",
+   "at": 1483272000000,
+   "rating": 2,
+   "text": "Update broke it... Authentication errors after update. Now only connects using unsecured settings..."
+  },
+  {
+   "id": "1qqrtfyvwf7",
+   "at": 1483272000000,
+   "rating": 3,
+   "text": "5.201 is a non-starter: broken zoom frequenct crashes I've reverted my install to 5.010. it isn't perfect but it works. In 5.201 zoom is broken and it crashed a few times in the few hours I've had it installed. Unacceptable especially the broken zoom."
+  },
+  {
+   "id": "0c0hsild5bl",
+   "at": 1483272000000,
+   "rating": 3,
+   "text": "Badly tested update. At least on Sony Z1. I use it for few years already. From time to time after an update I am pushed to change the way I used. Similar to M$. They also tell the users how and why and do not listen. App now eat my battery in 8 hours. In the past similar thing happened and I stop using push folders. Now even with pull on 15 min and not more 150 messages the app eat the battery. The confirmation for read all messages is anoing but I can accept it. Will give it chance for few more days and look for alternatives."
+  },
+  {
+   "id": "17k12k0o4zd",
+   "at": 1483272000000,
+   "rating": 3,
+   "text": "Used to be better. Dropping APG for a gpg solution that doesn't work was colossally stupid."
+  },
+  {
+   "id": "1zdvigs3pca",
+   "at": 1483272000000,
+   "rating": 3,
+   "text": "Why is there a confirmation now to mark all mail as read in every account? So irritating and irrational. Revert to the previous behavior please or provide a way to get it through settings."
+  },
+  {
+   "id": "1lf8h4m253e",
+   "at": 1483272000000,
+   "rating": 5,
+   "text": "Absolutely fabulous Feature packed and open source what's not to like? The only bad thing I can think of is the lame one star reviews from ungrateful and entitled pathetic losers that are not able to use the issue tracker."
+  },
+  {
+   "id": "26grdtbxotd",
+   "at": 1483272000000,
+   "rating": 5,
+   "text": "Fantastic app I love this app. Works consistently & offers so many options for colors & displays."
+  },
+  {
+   "id": "0d8z887ng4g",
+   "at": 1483272000000,
+   "rating": 5,
+   "text": "Great Mail App Even works with apgp"
+  },
+  {
+   "id": "21b2ek32kk5",
+   "at": 1483272000000,
+   "rating": 5,
+   "text": "Great app Works very well!!!"
+  },
+  {
+   "id": "1jj19ijx9p3",
+   "at": 1483272000000,
+   "rating": 5,
+   "text": "Not perfect but close Fantastic quality especially for an open source app. Minor issues over the years usually fixed quickly."
+  },
+  {
+   "id": "2dgh0yl99x2",
+   "at": 1483272000000,
+   "rating": 5,
+   "text": "Why use anything else? Been using this for a couple of years now and it always delivers. Simple interface & plenty of settings. Keep up the good work. Edit: today's update frustratingly pops up asking if I'm sure I want to mark all as read please get rid of that it's unnecessary."
+  },
+  {
+   "id": "1a9enpdzyxd",
+   "at": 1483358400000,
+   "rating": 1,
+   "text": "Poor upgrade The upgrading of database still doesn't work. I have not been able to access my emails still."
+  },
+  {
+   "id": "2a3x0os74wj",
+   "at": 1483358400000,
+   "rating": 1,
+   "text": "Since today's update I can no longer reduce the size of my mailboxes. When I delete the trash it still shows the same size for each email account."
+  },
+  {
+   "id": "06hfwtnjjdn",
+   "at": 1483358400000,
+   "rating": 1,
+   "text": "V5.201 V5.201 doesn't display controls when reading individual emails. The version before that sucked with the 'upgrading database' problem."
+  },
+  {
+   "id": "291sttazj0d",
+   "at": 1483358400000,
+   "rating": 2,
+   "text": "It seems that v5.201 was released without much testing. It reports null pointer dereference on one of my accounts and ssl handshake error on the other plus there is annoying confirmation dialog on mark all as read which can't be switched off. Version 5.010 is working OK."
+  },
+  {
+   "id": "2fgd3nw1t8y",
+   "at": 1483358400000,
+   "rating": 2,
+   "text": "It's very good but last version 5.010 is draining the battery (59% use). v5.201: can't use it. App gets stuck trying to upgrade database."
+  },
+  {
+   "id": "10vvnvqb29m",
+   "at": 1483358400000,
+   "rating": 2,
+   "text": "Lynn I have used this for years and loved it now with.the update I have problem with the mail format. Can't get rid of the From To CC BCC and description. It used to just have To: and Description. Anyhow I cannot fix so have uninstalled. Help!"
+  },
+  {
+   "id": "1mk0ta2wdth",
+   "at": 1483358400000,
+   "rating": 2,
+   "text": "Sigh Bugs reported 5 years ago still ignored. New version new bugs and annoyances.. Confirmation dialog on \"mark as read\". Epic zoom and scroll fubar.\""
+  },
+  {
+   "id": "0jp6wy23esb",
+   "at": 1483358400000,
+   "rating": 3,
+   "text": "Layout problem on update Been using K9 since 2011. Great app. Recent update changed email layout so that attachments are at bottom of thread now. Much better at top of email. Easier to access and notice at top. Please return to top!"
+  },
+  {
+   "id": "0ubljlco1qw",
+   "at": 1483358400000,
+   "rating": 3,
+   "text": "no spam list.. impossible to save emails"
+  },
+  {
+   "id": "20bgisdwcpf",
+   "at": 1483358400000,
+   "rating": 4,
+   "text": "Best mail app I've found Previously mentioned issue with headers turned out to be a lack of documentation. Full marks for the rapid response to the issue notification. Still some cosmetic UI bugs in each release some that shouldn't have made it past alpha testing but no \"showstoppers\".\""
+  },
+  {
+   "id": "12140wvx441",
+   "at": 1483358400000,
+   "rating": 4,
+   "text": "Email locked after current update After K9 updated yesterday discovered later in the day that I was not receiving any new emails. Needed to uninstall & reinstall the app."
+  },
+  {
+   "id": "23qj3wn42ii",
+   "at": 1483358400000,
+   "rating": 4,
+   "text": "Newest version not as good No way to mark all read without confirmation."
+  },
+  {
+   "id": "0tumrbkzo6q",
+   "at": 1483358400000,
+   "rating": 4,
+   "text": "On the road to perfection First off it's open source and you can build your own app from source files hosted on GitHub. Secondly its a 'proper' email client with non of the useless bells and whistles you see on other email clients (looking at you Gmail). Lastly as of version 5.2 it now supports PGP/MIME (need the OpenKeyChain). Gets better with each update."
+  },
+  {
+   "id": "061yfdlab6v",
+   "at": 1483358400000,
+   "rating": 4,
+   "text": "Search very slow After update search result shows very slow"
+  },
+  {
+   "id": "080uyaa2cpv",
+   "at": 1483358400000,
+   "rating": 4,
+   "text": "Star Brilliant mail app that ahead of its time lord. A small issue with the favourites starin the message list. It is placed over the message list slide so when you try to select the star the app moves the message list down the page. Forcing me to go into each message to add the star. Would be great if you could move the star over to the left side under the multi select boxes so they can be used in the same manner to avoid this frustration. Each a bit bigger would also be great for easier selection problems."
+  },
+  {
+   "id": "13op8imkdza",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "Best email app"
+  },
+  {
+   "id": "0717hjklpdd",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "Easy to use Nice clean interface. Simple to use."
+  },
+  {
+   "id": "2990n3hjmei",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "Excellent App IMAP capability multiple accounts just perfect!"
+  },
+  {
+   "id": "09ptks6r53d",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "Great but update is bad It's great to use"
+  },
+  {
+   "id": "0je7x6g9j8j",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "Love it. Had a slight problem with last update in that I kept getting verification errors but that seems to have cured itself."
+  },
+  {
+   "id": "00zt27zk5ry",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "My only Android email app I have used this app for over 5 years and have never regretted it."
+  },
+  {
+   "id": "0ei8zixj4m6",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "Nearly perfect for me. Add the ability to print and I would be in heaven!"
+  },
+  {
+   "id": "0tw7jk6yvyw",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "Now you are hi-five The update rocks"
+  },
+  {
+   "id": "0ndbgtjl9x3",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "PGP Integration now seamlessly functionating!"
+  },
+  {
+   "id": "0a0d7kcfoh7",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "PGP secured email support via Open Keychain! Works well! Can also use with a Yubikey so there is no risk of having my private keys on my Android device. Thanks devs!"
+  },
+  {
+   "id": "1g0dg5j1ia4",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "Really good email app now bugs are fixed Thanks guys"
+  },
+  {
+   "id": "1acjth28h73",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "Secure and open source. Secure. Security is priority in my book and for now this App meets the requirements. Other high rated Apps like Aqua mail have analytics in their App. Blue Mail another high rated App has loop hole where your mail passes and can be held on their mail server. K9 mail is open source which means it can be inspected for security risk. Reviews on Internet show it to be safe and secure across the board. Not the best of interfaces but worthy trade off for me. It's free and secure. Well done K9.Thx"
+  },
+  {
+   "id": "14mnc4z9cgh",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "Simply the best email client It's not the best looking one but has all the things an email client should have and some other no other has like multiple identities. And it's open source and it's PGP enabled."
+  },
+  {
+   "id": "0o7ue73sjwk",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "This is the best Android mail app. However one annoying tiny bug is that messages don't auto fit on my phone. Even with the option selected it still does not fit (width). Not sure if this is an Android issue or with the app."
+  },
+  {
+   "id": "2bec0nxx32h",
+   "at": 1483358400000,
+   "rating": 5,
+   "text": "Wonderful MTA Works well even in low latency networks to-do more improvement in attachment fetching."
+  },
+  {
+   "id": "12oqthm32xj",
+   "at": 1483444800000,
+   "rating": 1,
+   "text": "Crashing after last update Was working well until yesterday's update. Now it's just closing without any messages when opening email. Not on all but on most emails! Pls return previous version!!!"
+  },
+  {
+   "id": "09k35tf5hym",
+   "at": 1483444800000,
+   "rating": 1,
+   "text": "I used to love this app Was working great till last android update. No longer auto fits to screen. Lost ability to enlarge email. Please fix"
+  },
+  {
+   "id": "1vigsh4c7z8",
+   "at": 1483444800000,
+   "rating": 1,
+   "text": "New version crashes I've been using K-9 for years but you ruined it in this release! 1-everything is suddenly a lot slower. 2-app crashes while scrolling through messages in Sent folder. 3-App no longer goes straight to Inbox from phone's notification bar. Goes to folder list instead. 4-Why do you now have contacts pictures or initials on new messages and how do you turn this off? 5-Why the new drop down for cc: bcc: etc. It's too big. The old button was fine. I'll try to an downgrade older version for now or use something el"
+  },
+  {
+   "id": "0wbtq0vqhu8",
+   "at": 1483444800000,
+   "rating": 1,
+   "text": "Poor after update Was great till recent update that crashes its database. Some emails that can be opened previously now not able to.. now even manual fetching of email become so slow and sometimes hang... :-("
+  },
+  {
+   "id": "1bueor11b0a",
+   "at": 1483444800000,
+   "rating": 1,
+   "text": "Update made it unusable - January 2017 Edit - Email doesn't download anymore and it DESTROYS my battery now. Please fix this or simply pull the update. The stock Android email client was giving me fits receiving email. This free solution cured my problems and seems to work better overall. Love it."
+  },
+  {
+   "id": "0dbjymdebcq",
+   "at": 1483444800000,
+   "rating": 1,
+   "text": "Was Fabulous Loved this app until the latest update. Now I can't connect to any servers to retrieve emails. Frustration reigns time lost and still can't get my emails. :("
+  },
+  {
+   "id": "2a2gxqj2h3a",
+   "at": 1483444800000,
+   "rating": 1,
+   "text": "What are you doing with a nice app? Crash and slow. Please cancel you update and go back to the working one. Worked smooth for years but not anymore! I hate when a nice app is spoiled by bad developers 😕"
+  },
+  {
+   "id": "16lfeuqqc06",
+   "at": 1483444800000,
+   "rating": 1,
+   "text": "Worked perfectly in previous versions. However v5.201 crashes whenever one steels to view an email on Samsung Galaxy s5."
+  },
+  {
+   "id": "00ozwi3c3dp",
+   "at": 1483444800000,
+   "rating": 2,
+   "text": "Have loved the app in the past but last update broke some important things. This is on my Samsung 12.1 tablet. First it no longer displays the subject line above the current message now just the send and receive addresses. Second zooming in and scrolling in an email is broken. Would love to go back to a 5 star review hopefully a (tested) fix is coming soon."
+  },
+  {
+   "id": "177t376ffrb",
+   "at": 1483444800000,
+   "rating": 2,
+   "text": "Used to work Authentication of Office365 account fails even though details have not changed"
+  },
+  {
+   "id": "1uqdk10wjx1",
+   "at": 1483444800000,
+   "rating": 2,
+   "text": "Worked really great for years but the last update (January 2017) broke the auto syncing. In my accounts folder the header says \"Sync is disabled\" and I have to manually sync now. PLEASE FIX THIS it has only started doing this with the latest update and makes k9 essentially useless.\""
+  },
+  {
+   "id": "0rmbwma1t76",
+   "at": 1483444800000,
+   "rating": 2,
+   "text": "Zoom Hosed Latest update broke zooming in a message."
+  },
+  {
+   "id": "1tz881y5h6y",
+   "at": 1483444800000,
+   "rating": 3,
+   "text": "Good one Used for years but after latest update html is not working correctly in the body of messages"
+  },
+  {
+   "id": "13y6n75214p",
+   "at": 1483444800000,
+   "rating": 3,
+   "text": "Having issues. My go to email app. With the update I can't sync with the server and am not getting any emails"
+  },
+  {
+   "id": "145iiys6vi3",
+   "at": 1483444800000,
+   "rating": 3,
+   "text": "Not respecting poll settings I have added an email account that I don't have access to anymore but I'd still like to have the emails available. Therefor I changed the account settings to never poll the server. Since the last update this doesn't seem to work anymore. I am constantly reminded that the authentication failed. Can you fix this please?"
+  },
+  {
+   "id": "0dc3htaps18",
+   "at": 1483444800000,
+   "rating": 3,
+   "text": "Works pretty good."
+  },
+  {
+   "id": "0ey2mqrej39",
+   "at": 1483444800000,
+   "rating": 4,
+   "text": "Account not shrinking After receiving and deleting messages the account size keeps increasing. It used to go down to about 80k when all messages deleted but since last update it is creeping up and is over ten times that size with no messages. Also when doing a reply the original message shrinks to a microscopic size making it almost impossible to refer to when writing the reply. Hope this cane be fixed as I've been happily using and recommending K9 for many years."
+  },
+  {
+   "id": "298gsibn7yc",
+   "at": 1483444800000,
+   "rating": 4,
+   "text": "Best functionality This is a really powerful mail client offering a range of very handy features such as PGP-integration. Unfortunately the UX is somewhat mediocre. Is there a place on can send UX suggestions? (E.g. wireframes :)"
+  },
+  {
+   "id": "1tsb74onn99",
+   "at": 1483444800000,
+   "rating": 4,
+   "text": "Nice to have an update from time to time but \"Mark Read\" option on notifications stopped working can you please look? Otherwise keep up with the great work!\""
+  },
+  {
+   "id": "1u85qapc986",
+   "at": 1483444800000,
+   "rating": 5,
+   "text": "Awesome! Open source!"
+  },
+  {
+   "id": "09azucqcjwr",
+   "at": 1483444800000,
+   "rating": 5,
+   "text": "Best App"
+  },
+  {
+   "id": "1z15spaz1u6",
+   "at": 1483444800000,
+   "rating": 5,
+   "text": "Great App Best email client for Android that I've tried!"
+  },
+  {
+   "id": "1n3vnoefop9",
+   "at": 1483444800000,
+   "rating": 5,
+   "text": "Great email app Works well. Have been using for years. Can setup up multiple ways to access email."
+  },
+  {
+   "id": "1qklaoydleq",
+   "at": 1483444800000,
+   "rating": 5,
+   "text": "Still supports TLS 1.0 so I can still send emails Issues: 1. cannot sent emails with empty Subject or Body fields. 2. If recipient had no public key email cannot be sent: have to manually set encrypt to No every time. 3. It's much much faster :)"
+  },
+  {
+   "id": "1yg9lj9wzmw",
+   "at": 1483444800000,
+   "rating": 5,
+   "text": "This app is very nice but still misses one feature may be you can consider this for future releases. It will be very good to have the possibility to change the poll frequency depending on time something like in samsung mail client top hours (working hours) - once in 3 min during normal time once in half an hour (the polling time are just examples). Now it is possible to set the polling time only globally not depending on time frame. Thanks and good job!"
+  },
+  {
+   "id": "0p83hmzbr88",
+   "at": 1483444800000,
+   "rating": 5,
+   "text": "Would give 6 stars. Now supports PGP/MIME"
+  },
+  {
+   "id": "13k22qb5civ",
+   "at": 1483531200000,
+   "rating": 1,
+   "text": "Latest update is no good! Emails show up now very small font and I cannot expand it with my fingers. Attachments are now on the bottom of the emails instead of actually attached...."
+  },
+  {
+   "id": "13rv6am4m3l",
+   "at": 1483531200000,
+   "rating": 1,
+   "text": "Latest update messed my emails up The latest update to this app deleted all my sent mail and also marked all my read emails as unread. What a joke."
+  },
+  {
+   "id": "24o4vyylbae",
+   "at": 1483531200000,
+   "rating": 1,
+   "text": "Most regretful update! I have used this app for many years. So far so good until the recent two updates that failed the authentication check. Worse-still after retrying it ended up having one of my email accounts blocked as if it's hijacked. This happened on all my devices so I believe it's not device- or os- specific and I believe mine is not an isolated case. I am going to uninstall this irresponsible app for good."
+  },
+  {
+   "id": "0sgg3cpumyu",
+   "at": 1483531200000,
+   "rating": 1,
+   "text": "Really bad desition Last update will kill K9 I loved this app for many years on different phones because it's different. I don't like Gmail. Last update simply makes me evaluate other apps. So many changes it's not K9 anymore. Now you can't even change the displayed names of contacts I don't want to send mgs with the name on contact list. But worse you can't see text on msg if it considers is a thread msg even when threaded view is off. Please give us back the older version"
+  },
+  {
+   "id": "18mcsfwvtmc",
+   "at": 1483531200000,
+   "rating": 1,
+   "text": "Stuck on database upgrade screen Roll back the update until you have a working release. This is pretty unacceptable. If I don't see a fix or some sort of announcement indicating you are working on a fix I'm done with this app. Worked fine for years. Now it's useless and I am most worried I have lost information I keep no where else. Shame on me for that. But greater shame on you. I'll never fully trust your app again."
+  },
+  {
+   "id": "12s7bmkl8g8",
+   "at": 1483531200000,
+   "rating": 1,
+   "text": "Update has broken it It was working really well until the last update now I can no longer send or receive mail and get connection errors. From the number of reviewers complaining I'm not the only one if I were K9 I'd roll back the release before everyone moves on."
+  },
+  {
+   "id": "1n12hnfgg0l",
+   "at": 1483531200000,
+   "rating": 2,
+   "text": "Reduced functionality Clicking notification no longer takes you directly to inbox in spite of how option is set. Buggy after update."
+  },
+  {
+   "id": "143ykavkob7",
+   "at": 1483531200000,
+   "rating": 2,
+   "text": "Update Issues I really like this app and have used it for years however the recent update stopped clearing notifications when emails are deleted. Small but annoying."
+  },
+  {
+   "id": "0izescae6pp",
+   "at": 1483531200000,
+   "rating": 3,
+   "text": "Too bad I hoped to be able to use an open source email client. Unfortunately it's not good enough. Push notifications are glitchy poll syncing stops randomly there are no swipe gestures menus and notification actions aren't configurable. Apps like BlueMail and AquaMail are much better."
+  },
+  {
+   "id": "2a74okesler",
+   "at": 1483531200000,
+   "rating": 3,
+   "text": "Update problem Last update dramatically increased battery usage"
+  },
+  {
+   "id": "0cxb2v67o1j",
+   "at": 1483531200000,
+   "rating": 4,
+   "text": "Not the prettiest application but proof that looks can be deceiving. I have to admit I was hesitant to take K-9 Mail for a spin because it's not much to look at and it didn't appear to offer anything particularly special... But whilst others may look pretty I don't trust some of them as far as I can spit so I decided to try-out K-9 Mail - and I'm glad I did! The everyday user will find that this is a fantastic e-mail client while power users will be in heaven with the enormous amount of options and settings readily available... Battery usage could be improved though."
+  },
+  {
+   "id": "1bdkuvphj1q",
+   "at": 1483531200000,
+   "rating": 4,
+   "text": "The latest update on december 30th 2016 is giving a problem Attachments used to show on top of emails in earlier versions have now gone down at bottom of the thread. I am a k-9 user on android for about 5 years. Had issue with it for the first time. Kindly fix or give some option to roll back to earlier version. Thanks."
+  },
+  {
+   "id": "1l80x1pelsg",
+   "at": 1483531200000,
+   "rating": 5,
+   "text": "Great app for emailing Just one request - could you put attachments back to top of the message as it was in previous version in order not to scroll down through the whole message (sometimes a long one with old messages quoted)? Thank you"
+  },
+  {
+   "id": "2d5z1g8tuid",
+   "at": 1483531200000,
+   "rating": 5,
+   "text": "Great email client. It has everything I need. Simple interface. Easy set up of mails. And never gave any trouble. Have been using it for almost a year now. THL 5000 and OnePlus 3T."
+  },
+  {
+   "id": "0zgy57wro9w",
+   "at": 1483531200000,
+   "rating": 5,
+   "text": "One issue in new version Can't find the bottom bar that contains the buttons to reply etc. Is it with me only?"
+  },
+  {
+   "id": "10z267gq4jb",
+   "at": 1483617600000,
+   "rating": 1,
+   "text": "Does not work Spent countless time trying to get gmail to work. Keep getting errors. When you try to contact K-9 support you get a message that tells you that any message to that address will be ignored. Only way to get help is through their forum and nobody replies."
+  },
+  {
+   "id": "0ohecxtl7y0",
+   "at": 1483617600000,
+   "rating": 1,
+   "text": "Last update made the app unusable. There are so many issues after the last update that had to uninstall the app and go to a different client. I don't have the time nor the desire to do your quality control testing."
+  },
+  {
+   "id": "081xm0zgcv0",
+   "at": 1483617600000,
+   "rating": 1,
+   "text": "New version not working After a long time of great results using this app it has now suddenly become useless! Permanently stuck \"upgrading database\""
+  },
+  {
+   "id": "1ankmp23mvj",
+   "at": 1483617600000,
+   "rating": 1,
+   "text": "You ruined this app I've been using K-9 for years and loved it. Unfortunately the latest releases (5.1 and up) are so full of bugs and annoying/unnecessary UI changes that it's become unusable. I don't know what new programmers or philosophy you now have but you've managed to take what was probably the best Android email client and destroyed it. Luckily I was able to downgrade to an older version and will use it for the time being until I have to find something else. For those out there who haven't upgraded yet DON'T!"
+  },
+  {
+   "id": "0fdh981mi5t",
+   "at": 1483617600000,
+   "rating": 1,
+   "text": "take best email app and destroy it last version is simply useless."
+  },
+  {
+   "id": "1ulo4f2reci",
+   "at": 1483617600000,
+   "rating": 2,
+   "text": "More update issues Was a great mail app until the latest update (been using it for several years). Can no longer zoom messages on any of my samsung devices which is a proper pain in the .... and very 'laggy' along with most of what others have said.. PLEASE rolll back untill this update has been tested better."
+  },
+  {
+   "id": "1emvdwjghol",
+   "at": 1483617600000,
+   "rating": 3,
+   "text": "Best till recently Was the best emaip app I know for Android and I've used a few. But since v5.xx it goes worse every time. Latest 5.23 version broke emaip viewing and zooming."
+  },
+  {
+   "id": "137klyeb12o",
+   "at": 1483617600000,
+   "rating": 3,
+   "text": "If it ain't broke... Like many have noted the latest update appears broken. Main issues for me are account sizes now showing arbitrary large values even when completely empty & that the app now appears randomly laggy. In particular zooming & panning are often unresponsive & are very erratic when they do respond. Shouldn't be like this in current phones like Samsung Galaxy S7. Really liked this app so please roll back & fix issues in meantime. Looking forward to giving its 5 stars back."
+  },
+  {
+   "id": "1e3ffgbqiig",
+   "at": 1483617600000,
+   "rating": 3,
+   "text": "Problem with Scrolling Used to work smoothly and fast but after the latest update the scrolling and zooming inside emails are a pain. Definitely needs a fix."
+  },
+  {
+   "id": "1zdltokz3ej",
+   "at": 1483617600000,
+   "rating": 4,
+   "text": "External sdcard email data storage does not work on Samsung Galaxy J3 I choosed storage \"External\" however all data are still being stored on local storage. Maybe it would be best solutin to let user to choose exactly folder where email data would be stored. My local storage has capacity 4gb only and with all apps installed included emails my free space is cca 300mb - result is that whenever i want to update any app i have to do cleaning cache and other data. Installing k-9 app on local storage is off course OK. The concern is email data only. Anyway very good email client\""
+  },
+  {
+   "id": "18c1z6hxvbh",
+   "at": 1483617600000,
+   "rating": 4,
+   "text": "Nearly perfect Please give me the option to hide the from field when composing as its confusing. I know it's from me and only have 1 account like most people."
+  },
+  {
+   "id": "2cp62bbnwis",
+   "at": 1483617600000,
+   "rating": 5,
+   "text": "A complete and mature email client the best offered in play store never had issues with it. Developers please consider making k9mail for windows PC!"
+  },
+  {
+   "id": "1975sivcddw",
+   "at": 1483617600000,
+   "rating": 5,
+   "text": "Excellent"
+  },
+  {
+   "id": "0ah5jayaqnt",
+   "at": 1483617600000,
+   "rating": 5,
+   "text": "Simply the best I have been using this for more than a year now. Whoever i suggested this app they loves it too."
+  },
+  {
+   "id": "0cgz7q18ikr",
+   "at": 1483617600000,
+   "rating": 5,
+   "text": "Strong product You guys fixed an old problem so this needed an update. Some features aren't very intuitive but overall very good."
+  },
+  {
+   "id": "00a7zsk5h17",
+   "at": 1483617600000,
+   "rating": 5,
+   "text": "Thank you Thank you for bringing back the subject line in the message pane."
+  },
+  {
+   "id": "0t8ncv0yawh",
+   "at": 1483617600000,
+   "rating": 5,
+   "text": "The Best Great app."
+  },
+  {
+   "id": "1j139mh7tsq",
+   "at": 1483617600000,
+   "rating": 5,
+   "text": "The ultimate best email client. Better than the other paid solution. I use 3 IMAP account and never had problem. The developer should charge for this app."
+  },
+  {
+   "id": "28jfer5zant",
+   "at": 1483704000000,
+   "rating": 1,
+   "text": "It was 5 stars but since last update... ...message body zoom stopped working. I can't read large messages anymore due to the small size fonts set by auto resize! PLEASE FIX THIS URGENT than I will go back to 5 stars rating. (How I hate these app unecessary updates...)"
+  },
+  {
+   "id": "15mgu2s9tid",
+   "at": 1483704000000,
+   "rating": 1,
+   "text": "Load times Messages take forever to load since last update they used to load instantly."
+  },
+  {
+   "id": "22l6sofqzvz",
+   "at": 1483704000000,
+   "rating": 1,
+   "text": "Recent update kills battery uninstalled Used K-9 for years until now. The last update started killing my battery in just a few hours even after reboots and uninstalling and reinstalling the app. Oh well it was a good run."
+  },
+  {
+   "id": "258dpduagyd",
+   "at": 1483704000000,
+   "rating": 1,
+   "text": "Save all attachments\" options missing Pretty big deal...\""
+  },
+  {
+   "id": "0fmil3mbnmy",
+   "at": 1483704000000,
+   "rating": 2,
+   "text": "Attchment Before update the attachments were shown on top of the message. Now is right below the message. Very easily miss out any attachments. Please put back the attachment to the top. Been using K9 mail for years."
+  },
+  {
+   "id": "11ibbcastts",
+   "at": 1483704000000,
+   "rating": 2,
+   "text": "Can't save any attached file Version 5.202 cannot save any attached file in an e-mail to phone."
+  },
+  {
+   "id": "232qmuz0l23",
+   "at": 1483704000000,
+   "rating": 2,
+   "text": "K9 somehow fail to detect cryptography app installed after the latest update. How come????"
+  },
+  {
+   "id": "0mbceop7cy7",
+   "at": 1483704000000,
+   "rating": 2,
+   "text": "Last two updates broke reply mode! Fantastic client and my default for many years. The last two updates (this year) broke message reply. I use dark theme. In the reply window the message I'm replying to is now either light theme or most appears blank. In the past it would be visible in the dark theme. The part where I'm writing is still dark theme. Please fix. Thanks."
+  },
+  {
+   "id": "1s1o2i15th0",
+   "at": 1483704000000,
+   "rating": 2,
+   "text": "Used to like it Crashes constantly. I also don't understand why i cannot move emails in trash (deleted in error) back into my inbox! Its just not possible and should be! In the trash can they cannot be fully loaded or replied to."
+  },
+  {
+   "id": "1g0y7skikiz",
+   "at": 1483704000000,
+   "rating": 3,
+   "text": "Bad Change About Attachment At Bottom of Email I have been using K-9 mail for many years. Everything was good but the recent change of putting attachment to bottom of email is very disappointed (in the past there was a button on top of email to see attachment). A lot of times my daily email has long chain. After the recent change I have to scroll the email to very bottom to get the attachment. It wastes time and it is a VERY BAD idea and VERY BAD change."
+  },
+  {
+   "id": "0bjm85cu6s6",
+   "at": 1483704000000,
+   "rating": 3,
+   "text": "Best till recently Was the best email app I know for Android and I've used a few. But since v5.xx it goes worse every time. Latest 5.02 version broke emaip viewing and zooming."
+  },
+  {
+   "id": "0x0wlgrc78k",
+   "at": 1483704000000,
+   "rating": 3,
+   "text": "Had to cease using it Can't use two-factor authentication with Yahoo or Gmail. Had to stop using this app because I locked down my accounts."
+  },
+  {
+   "id": "1l9je77qnyl",
+   "at": 1483704000000,
+   "rating": 4,
+   "text": "Bug Next poll 3 minutes ago? Righto!"
+  },
+  {
+   "id": "1t3tvbq0v74",
+   "at": 1483704000000,
+   "rating": 4,
+   "text": "Great app The last 2 updates have a problem not clearing the mail icon from the andriod taskbar when the emails are read and after the email is read and i select the mail icon from the taskbar i get an error. Its also slower to remove the number of new mail from the desktop shortcut. Galaxy S5"
+  },
+  {
+   "id": "1eu3in01hww",
+   "at": 1483704000000,
+   "rating": 4,
+   "text": "Great app but... After last 2 update I can't pinch zoom in and out? It is difficult to read without this functionality because I have reading glasses and sometimes I reply on big text to quickly read without glasses. Secondly why the attachments are down there now? It used to be beginning of msg. Now have to go all the way down to see. Unnecessary waste of minutes. Please correct both."
+  },
+  {
+   "id": "0hd8m9625ij",
+   "at": 1483704000000,
+   "rating": 4,
+   "text": "Simple fast and awesome but Lightweight. Free from ads and does what I need most. But few things needs to be fixed: timeout when fetching emails sometimes it keeps fetching. And sometimes sender name is shown wrongly."
+  },
+  {
+   "id": "0jw1saeohgt",
+   "at": 1483704000000,
+   "rating": 4,
+   "text": "Works well Almost too many knobs and buttons but a solid email client."
+  },
+  {
+   "id": "069i76f4rxe",
+   "at": 1483704000000,
+   "rating": 5,
+   "text": "Best email client If you need reliable and functional email client this is the one"
+  },
+  {
+   "id": "03lxo9xiuci",
+   "at": 1483704000000,
+   "rating": 5,
+   "text": "Great free app Tried gmail app but like k9 much more."
+  },
+  {
+   "id": "21d08gwcyk4",
+   "at": 1483704000000,
+   "rating": 5,
+   "text": "Top-notch mail app The only thing I can think to recommend at this point is for the app to \"collect\" addresses that have been entered TO/CC/BCC into its database (like an Outlook NK2 file) so that they will show up as \"autocomplete\" entries in future message dialogs -- without users having to go through the cumbersome process of adding email addresses as fully-qualified Android contacts\""
+  },
+  {
+   "id": "1ojbjqawkbn",
+   "at": 1483790400000,
+   "rating": 1,
+   "text": "2 problems since recent updates In Accounts when you select an individual account options pop up. I used to select \"clear messages\" to remove all local messages since 2 updates ago this has ceased to work on both my phone and tablet. Appears to do so but size does not reduce. Tried to find link from K9 its self to report but end up with host Github. It would be good to be able to report errors from app without spoiling feedback for this great app. Back to 5 stars when fixed.\""
+  },
+  {
+   "id": "0rbjg4l0333",
+   "at": 1483790400000,
+   "rating": 1,
+   "text": "Disaster After the update I lost the settings of all of my accounts and now I have re-enter them. No sir! I prefer to switch to another app and start over."
+  },
+  {
+   "id": "0mpaw9cboxm",
+   "at": 1483790400000,
+   "rating": 1,
+   "text": "Great app. Have used it for some time. Unfortunately started crashing every minute. So frustrating. Had to finally uninstall. Can't give higher rating until latest updates get fixed."
+  },
+  {
+   "id": "0m1ted0tztl",
+   "at": 1483790400000,
+   "rating": 1,
+   "text": "PLEASE fix! The latest updates have ruined this once-great app! It crashes force-closes and when I reply to messages all the text that I am replying to is a dark blue and cannot be seen. I even downloaded earlier versions to install but V5.0 which 'might' fix the problem fails to see my import back-up file. So until it's fixed we're all just stuck. WHY update an app that was working?! I'm a long-time user but will have to switch apps if this isn't fixed."
+  },
+  {
+   "id": "0q4rmvxgcvk",
+   "at": 1483790400000,
+   "rating": 1,
+   "text": "Since updating I can no longer reduce the size of my mailboxes. When I delete the trash it still shows the same size for each email account which continues to grow with each email. The 2 most recent updates are a disaster."
+  },
+  {
+   "id": "1fi4w4z5xgh",
+   "at": 1483790400000,
+   "rating": 1,
+   "text": "Used to work Stopped working after last updates..."
+  },
+  {
+   "id": "1dpqlmyslba",
+   "at": 1483790400000,
+   "rating": 1,
+   "text": "Why has this app suddenly stopped working? I have used this app for at least 2 years with NO problems. Now all of a sudden it won't fetch my pop server email! What is going on?"
+  },
+  {
+   "id": "0t8rdcf2rkf",
+   "at": 1483790400000,
+   "rating": 2,
+   "text": "Buyer beware Each update causes problems with features that used to work correctly. Now you can't pinch the screen to change the font size. Very disturbing."
+  },
+  {
+   "id": "0d9gd0gr80a",
+   "at": 1483790400000,
+   "rating": 2,
+   "text": "Was great till update Since the last update trying to zoom in on text in messages is impossible. The text on replies are huge compared to emails that have lots of text in them."
+  },
+  {
+   "id": "0enx676b6ou",
+   "at": 1483790400000,
+   "rating": 3,
+   "text": "Data Saving but not for me It's very old shool type mailing app. Though it has a lot of funtionalities but not for me because I am a casual email checker who fails to organize inboxes with it."
+  },
+  {
+   "id": "07a88q0tl3n",
+   "at": 1483790400000,
+   "rating": 3,
+   "text": "Mark as Read Notification Bar not Working Updated Review 1/7/17: for the last month I haven't been able to use the Mark As Read button in the Notification Bar. Have to use clear instead. Only fair to point that out after an otherwise great app. --- Original Review: Perfect list of features too. Don't think I'll use another mail app after this!"
+  },
+  {
+   "id": "0sbogvutjqg",
+   "at": 1483790400000,
+   "rating": 3,
+   "text": "Syncing issue Android 7.1.1 -- app works great when charging; syncs perfect notifications removed from status bar when emails opened etc. However when not charging sync constantly disabling notifications not removing from status bar when emails opened etc. First time user of app and like the look and customization options however the syncing issue is a problem."
+  },
+  {
+   "id": "20qn0s4uopp",
+   "at": 1483790400000,
+   "rating": 3,
+   "text": "Works pretty good I can't always reply or delete from the notification window."
+  },
+  {
+   "id": "1u1a4abmycc",
+   "at": 1483790400000,
+   "rating": 4,
+   "text": "Certificate errors & POP settings lacking - days vs. # Tons of certificate errors on outgoing server since update. I really wish the app didn't have to download a set number of messages. If I delete a new email why do really old emails reappear so I have to mark them read - again and again and again? this isn't required for Yahoo mail just my POP."
+  },
+  {
+   "id": "227zbv4ff4g",
+   "at": 1483790400000,
+   "rating": 4,
+   "text": "Need better testing on release. I use it for few years already. App eating my battery in 8 hours. The problem was with trash folder. Probably bad index after the update. It was impossible to just empy the trash. I delete few of them and finally was able to emty the folder. Developers tolerate deleting more than marking all messages as read. User can disable question for deleting but not for marking them as read.:-? I use it as last operation after read some messages. The rest is ok with just reading the subject."
+  },
+  {
+   "id": "1lqxu4gfxvz",
+   "at": 1483790400000,
+   "rating": 5,
+   "text": "A BRILLIANT APP A brilliant app and just what I need."
+  },
+  {
+   "id": "02c9llfc7k5",
+   "at": 1483790400000,
+   "rating": 5,
+   "text": "Hmmmm Compacting account do not work any more on Xperia Z3"
+  },
+  {
+   "id": "16t43wxn0vy",
+   "at": 1483790400000,
+   "rating": 5,
+   "text": "Open source Best"
+  }
+ ],
+ "claim": {
+  "text": "After the update, the app gets stuck on its “upgrading database” screen and never finishes.",
+  "quotes": [
+   {
+    "message_id": "0wsfnhk7o68",
+    "quote": "Current update has it locked up in"
+   },
+   {
+    "message_id": "2duz3d2jc8j",
+    "quote": "the database update did not finish even overnight"
+   },
+   {
+    "message_id": "2fgd3nw1t8y",
+    "quote": "App gets stuck trying to upgrade database"
+   }
+  ]
+ },
+ "fixes": [
+  {
+   "id": "zoom",
+   "label": "Pinch zoom",
+   "note": "5.203: Fixed bug with pinch to zoom gesture",
+   "at": 1484611200000,
+   "outcome": {
+    "verdict": "fell",
+    "before": {
+     "count": 32,
+     "days": 21,
+     "total": 252
+    },
+    "after": {
+     "count": 14,
+     "days": 56,
+     "total": 212
+    },
+    "ratio": {
+     "ratio": 0.1640625,
+     "low": 0.08088648763807825,
+     "high": 0.3163062360129697
+    }
+   }
+  },
+  {
+   "id": "mark-read",
+   "label": "Mark all as read",
+   "note": "5.203: Added setting for disabling 'mark all as read' confirmation dialog",
+   "at": 1484611200000,
+   "outcome": {
+    "verdict": "unclear",
+    "before": {
+     "count": 32,
+     "days": 19,
+     "total": 247
+    },
+    "after": {
+     "count": 26,
+     "days": 56,
+     "total": 212
+    },
+    "ratio": {
+     "ratio": 0.2756696428571429,
+     "low": 0.15779077259607754,
+     "high": 0.4774372558337517
+    }
+   }
+  },
+  {
+   "id": "databas",
+   "label": "Upgrading database",
+   "note": "5.201: Fixed crash during database upgrade",
+   "at": 1483056000000,
+   "outcome": {
+    "verdict": "unclear",
+    "before": {
+     "count": 1,
+     "days": 2,
+     "total": 8
+    },
+    "after": {
+     "count": 22,
+     "days": 56,
+     "total": 402
+    },
+    "ratio": {
+     "ratio": 0.7857142857142857,
+     "low": 0.12700309430561008,
+     "high": 32.426841658956334
+    }
+   }
+  }
+ ]
+}

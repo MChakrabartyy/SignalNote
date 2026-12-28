@@ -20,6 +20,7 @@ export const RELEASES = [
 ];
 /** Both lines are from the changelog for 5.203. */
 export const FIXES = [
+  { signal_id: "databas", as_of: "2017-01-07", fixed_on: "2016-12-30", note: "5.201: Fixed crash during database upgrade" },
   { signal_id: "zoom", as_of: "2017-01-11", fixed_on: "2017-01-17", note: "5.203: Fixed bug with pinch to zoom gesture" },
   { signal_id: "mark-read", as_of: "2017-01-07", fixed_on: "2017-01-17", note: "5.203: Added setting for disabling 'mark all as read' confirmation dialog" },
 ];

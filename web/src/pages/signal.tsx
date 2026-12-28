@@ -5,7 +5,7 @@ import { dayOf, type Brief, type SignalDetail } from "../../../core/workspace.ts
 import { connection, PROVIDERS, readDraft, write, type Provider } from "../ai.ts";
 import type { Client } from "../client.ts";
 import { Link, useLocation, useTitle } from "../router.tsx";
-import { Copy, Dots, Failed, Field, FixResult, longDate, MessageItem, number, plural, Problem, readDay, shortDate, useAction, useLoad } from "../ui.tsx";
+import { Copy, Failed, Field, FixResult, longDate, MessageItem, number, plural, Problem, readDay, shortDate, Squares, useAction, useLoad } from "../ui.tsx";
 
 export function SignalPage({ client, id }: { client: Client; id: string }) {
   const week = useLocation().searchParams.get("week") ?? undefined;
@@ -23,6 +23,13 @@ function Detail({ client, data, reload }: { client: Client; data: SignalDetail; 
   const { low, ratio } = signal.ratio;
   const before = releases.filter((r) => r.at <= signal.firstAt + DAY).at(-1);
   const gap = before ? Math.max(0, Math.round((signal.firstAt - before.at) / DAY)) : 0;
+  const chartFrom = data.recentFrom - 28 * DAY;
+  const unseen = earlier.filter((m) => m.at < chartFrom).length;
+  const open = (id: string) => {
+    if (earlier.some((m) => m.id === id)) setShowEarlier(true);
+    setActive(undefined);
+    requestAnimationFrame(() => setActive(id));
+  };
   const quotesIn = (id: string) => brief?.claims.flatMap((c) => c.quotes).filter((q) => q.message_id === id).map((q) => q.quote) ?? [];
 
   return (
@@ -36,21 +43,21 @@ function Detail({ client, data, reload }: { client: Client; data: SignalDetail; 
           {" "}The first came on {longDate(signal.firstAt)}{before && gap <= 14 ? `, ${gap ? `${plural(gap, "day")} after` : "the day of"} ${before.name}` : ""}.
         </p>
       </header>
-      <Dots tall points={[...earlier, ...messages]} from={data.usualFrom} to={data.recentFrom + 7 * DAY} recentFrom={data.recentFrom} releases={releases} label={`Messages on this theme by day from ${longDate(data.usualFrom)}`} />
-      <p className="axis"><span>{shortDate(data.usualFrom)}</span><span>Each square is one message</span><span>{readDay(data.asOf).replace(/ \d{4}$/, "")}</span></p>
+      <Squares points={[...earlier, ...messages]} from={chartFrom} to={data.recentFrom + 7 * DAY} recentFrom={data.recentFrom} releases={releases} pick={open} label={`Messages on this theme by day from ${longDate(chartFrom)}. Use the arrow keys to move between them.`} />
+      <p className="hint">Each square is one message. Pick one to read it.{unseen > 0 && ` ${plural(unseen, "older message")} came before ${shortDate(chartFrom)}.`}</p>
 
       <div className="columns">
         <section aria-labelledby="messages">
           <h2 id="messages">The messages</h2>
           <ul className="messages">{messages.map((m) => <MessageItem key={m.id} message={m} terms={signal.terms} quotes={quotesIn(m.id)} active={active === m.id} />)}</ul>
           {earlier.length > 0 && (showEarlier
-            ? <><h3>Before this week</h3><ul className="messages">{earlier.toSorted((a, b) => b.at - a.at).map((m) => <MessageItem key={m.id} message={m} terms={signal.terms} />)}</ul></>
+            ? <><h3>Before this week</h3><ul className="messages">{earlier.toSorted((a, b) => b.at - a.at).map((m) => <MessageItem key={m.id} message={m} terms={signal.terms} active={active === m.id} />)}</ul></>
             : <button onClick={() => setShowEarlier(true)}>Show {plural(earlier.length, "earlier message")}</button>)}
         </section>
         <div>
           <section aria-labelledby="brief" className="brief">
             <h2 id="brief">Brief</h2>
-            {brief ? <BriefView brief={brief} data={data} show={(id) => { setActive(undefined); requestAnimationFrame(() => setActive(id)); }} remove={() => client.removeBrief(brief.id).then(reload)} /> : <BriefForm client={client} data={data} done={reload} />}
+            {brief ? <BriefView brief={brief} data={data} show={open} remove={() => client.removeBrief(brief.id).then(reload)} /> : <BriefForm client={client} data={data} done={reload} />}
           </section>
           <section aria-labelledby="fix">
             <h2 id="fix">Fix</h2>
@@ -75,7 +82,7 @@ function BriefView({ brief, data, show, remove }: { brief: Brief; data: SignalDe
             <p>{claim.text}</p>
             {claim.quotes.map((q) => (
               <button key={q.message_id + q.quote} className="quote" onClick={() => show(q.message_id)}>
-                <mark>{q.quote}</mark> <span>{byId.has(q.message_id) && shortDate(byId.get(q.message_id)!.at)}</span>
+                <mark className="cited">{q.quote}</mark> <span>{byId.has(q.message_id) && shortDate(byId.get(q.message_id)!.at)}</span>
               </button>
             ))}
           </li>

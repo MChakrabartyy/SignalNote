@@ -3,7 +3,7 @@ import { DAY, DEFAULTS, type Signal } from "../../../core/detect.ts";
 import { dayOf, type Overview } from "../../../core/workspace.ts";
 import type { Client } from "../client.ts";
 import { go, Link, useLocation, useTitle } from "../router.tsx";
-import { Dots, Failed, number, plural, readDay, shortDate, useLoad } from "../ui.tsx";
+import { Failed, number, plural, readDay, shortDate, Squares, useLoad } from "../ui.tsx";
 
 export function Signals({ client }: { client: Client }) {
   useTitle(client.base === "/example" ? "Example" : "Signals");
@@ -57,19 +57,23 @@ function Week({ client, data, stale }: { client: Client; data: Overview; stale: 
   );
 }
 
-export function Row({ signal, base, data }: { signal: Signal; base: string; data: Overview }) {
+const FIX = { fell: "Messages fell after it.", rose: "Messages rose after it.", unclear: "Not clear yet if it worked.", too_soon: "Too soon to tell if it worked." } as const;
+
+function Row({ signal, base, data }: { signal: Signal; base: string; data: Overview }) {
   const rating = signal.averageRating;
+  const fixes = data.decisions.filter((d) => d.signalId === signal.id);
   return (
     <li>
       <Link to={`${base}/signals/${encodeURIComponent(signal.id)}?week=${data.today}`}>
         <span className="signal-name">{signal.label}</span>
         <span className="signal-count"><b>{signal.recent}</b> this week, {signal.earlier ? `usually ${number(signal.expected)}` : "never before"}</span>
-        <Dots points={signal.times.map((at) => ({ at }))} from={data.usualFrom} to={data.asOf} recentFrom={data.recentFrom} label={`${signal.recent} messages this week and ${signal.earlier} in the weeks before`} />
+        <Squares points={signal.times.map((at) => ({ at }))} from={data.recentFrom - 21 * DAY} to={data.recentFrom + 7 * DAY} recentFrom={data.recentFrom} label={`${signal.recent} messages this week and ${signal.earlier} in the weeks before`} />
         <span className="signal-more">
           Since {shortDate(signal.firstAt)}
           {signal.mentions[0] && `. ${signal.mentions[0].count} mention ${signal.mentions[0].text}`}
           {rating !== null && `. ${number(rating)}★ on average`}
         </span>
+        {fixes.map((d) => <span key={d.id} className="signal-fix">{d.note}. {d.fixedAt >= data.asOf ? `Came out later, on ${shortDate(d.fixedAt)}.` : FIX[d.outcome.verdict]}</span>)}
       </Link>
     </li>
   );

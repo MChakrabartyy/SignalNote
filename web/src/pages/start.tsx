@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { remote } from "../client.ts";
 import { go, Link, useTitle } from "../router.tsx";
-import { Copy, Field, Problem, useAction } from "../ui.tsx";
+import week from "../home-week.json";
+import { DAY } from "../../../core/detect.ts";
+import { Copy, Field, number, Problem, Squares, useAction } from "../ui.tsx";
 
 export function Start({ entered }: { entered: () => void }) {
   useTitle("Start a workspace");
@@ -20,18 +22,39 @@ export function Start({ entered }: { entered: () => void }) {
     );
   }
   return (
-    <div className="narrow">
-      <h1>Start a workspace</h1>
-      <p>Free, with no account. You get a key instead of a password, and nobody else can open what you add.</p>
-      <Problem>{create.error}</Problem>
-      <button className="primary" disabled={create.busy} onClick={() => void create.run(async () => setMade((await remote.create()).key))}>{create.busy ? "Making it…" : "Make my workspace"}</button>
-      <h2>Already have a key?</h2>
-      <form onSubmit={(e) => { e.preventDefault(); void enter.run(async () => { await remote.enter(key.trim()); entered(); go("/app"); }); }}>
-        <Field label="Workspace key">{(id) => <input id={id} type="password" autoComplete="current-password" value={key} onChange={(e) => setKey(e.target.value)} placeholder="sn_..." required />}</Field>
-        <Problem>{enter.error}</Problem>
-        <button disabled={enter.busy}>Open workspace</button>
-      </form>
-      <p className="hint">Only looking? <Link to="/example">Try the example</Link>, which needs nothing.</p>
+    <div className="start">
+      <div className="narrow">
+        <h1>Start a workspace</h1>
+        <p>Free, with no account. You get a key instead of a password, and nobody else can open what you add.</p>
+        <Problem>{create.error}</Problem>
+        <button className="primary" disabled={create.busy} onClick={() => void create.run(async () => setMade((await remote.create()).key))}>{create.busy ? "Making it…" : "Make my workspace"}</button>
+        <h2>Already have a key?</h2>
+        <form onSubmit={(e) => { e.preventDefault(); void enter.run(async () => { await remote.enter(key.trim()); entered(); go("/app"); }); }}>
+          <Field label="Workspace key">{(id) => <input id={id} type="password" autoComplete="current-password" value={key} onChange={(e) => setKey(e.target.value)} placeholder="sn_..." required />}</Field>
+          <Problem>{enter.error}</Problem>
+          <button disabled={enter.busy}>Open workspace</button>
+        </form>
+        <p className="hint">Only looking? <Link to="/example">Try the example</Link>, which needs nothing.</p>
+      </div>
+      <div className="preview">
+        <h2>What you can bring</h2>
+        <dl>
+          <dt>GitHub issues</dt><dd>Type the name of a public repository.</dd>
+          <dt>CSV file</dt><dd>One row per review or ticket, with a text and a date column. Titles and star ratings are read too.</dd>
+          <dt>API or MCP</dt><dd>Send new messages from your own code or assistant.</dd>
+        </dl>
+        <h2>What you get back</h2>
+        <p>This is the K-9 Mail example, week ending 7 January 2017.</p>
+        <ul className="signals">
+          {week.themes.map((t) => (
+            <li key={t.id}><Link to={`/example/signals/${t.id}?week=${week.day}`}>
+              <span className="signal-name">{t.label}</span>
+              <span className="signal-count"><b>{t.recent}</b> this week, usually {number(t.expected)}</span>
+              <Squares points={t.times.map((at) => ({ at }))} from={week.recentFrom - 14 * DAY} to={week.recentFrom + 7 * DAY} recentFrom={week.recentFrom} label={`${t.recent} messages this week`} />
+            </Link></li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
