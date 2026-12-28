@@ -38,6 +38,10 @@ describe("CSV files", () => {
     const missing = ["31/02/2026", "2026-02-31", "2026-02-31 10:00", "2026-02-31T10:00:00Z", "2026-2-31", "Feb 31, 2026", "Tue, 31 Feb 2026 10:00:00 +0000"];
     for (const bad of [...missing, "soon", "", "5"]) expect(iso(bad)).toBeUndefined();
   });
+  it("finds the separator whatever is inside quotes", () => {
+    expect(parseCsv('Date;"Review title, text"\n2026-01-04;Bad')).toEqual([["Date", "Review title, text"], ["2026-01-04", "Bad"]]);
+    expect(parseCsv('"Say ""a;b;c""\nor; not",Date\nHi,2026-01-04')).toEqual([['Say "a;b;c"\nor; not', "Date"], ["Hi", "2026-01-04"]]);
+  });
   it("splits imports by the size they have once sent", () => {
     const one = (text: string) => ({ text, at: "2026-01-04T12:00:00.000Z", source: "Shop", rating: null });
     for (const text of ["電".repeat(2_000), "\u0001".repeat(20_000), "short"]) {
