@@ -91,7 +91,7 @@ export function Developers() {
             {[
               ["GET /api/v1/overview", "Signals, counts, releases and fixes. Add ?as_of=2026-12-24 for the week ending that day"],
               ["GET /api/v1/signals/{id}", "One signal with all its messages. Also takes as_of"],
-              ["GET /api/v1/messages", "Search with q and limit"],
+              ["GET /api/v1/messages", "Search with q and limit. For the next page, add after with the last message's id"],
               ["POST /api/v1/messages", "Add messages"],
               ["POST /api/v1/releases", "Mark a release: name, at"],
               ["POST /api/v1/decisions", "Log a fix: signal_id, as_of, note, fixed_on"],

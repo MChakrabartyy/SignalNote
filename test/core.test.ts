@@ -148,6 +148,26 @@ describe("workspace", () => {
     expect(w.add([item("One"), item("One"), item("Two", "t1")])).toEqual({ added: 2, already_here: 1, empty: 0 });
     expect(w.add([item("Two, edited", "t1"), item("   ")])).toEqual({ added: 0, already_here: 1, empty: 1 });
   });
+  it("pages through messages that share a date", () => {
+    const w = make();
+    w.add(Array.from({ length: 60 }, (_, i) => item(`Same day ${i}`, String(i))));
+    const first = w.search("same", 50).messages;
+    const rest = w.search("same", 50, first.at(-1)!.id);
+    expect(rest).toMatchObject({ total: 60 });
+    expect(new Set([...first, ...rest.messages].map((m) => m.id)).size).toBe(60);
+    expect(() => w.search("same", 50, "gone")).toThrow(/Start again/);
+  });
+  it("counts only new messages against the daily limit", async () => {
+    const w = make();
+    const asked: number[] = [];
+    const allow = async (count: number) => void asked.push(count);
+    await w.import([item("One"), item("Two"), item(" ")], allow);
+    expect(await w.import([item("One"), item("Two")], allow)).toEqual({ added: 0, already_here: 2, empty: 0 });
+    await w.import([item("Two"), item("Three")], allow);
+    expect(asked).toEqual([2, 1]);
+    await expect(w.import([item("Four")], async () => { throw new Error("limit"); })).rejects.toThrow("limit");
+    expect(w.sources().total).toBe(3);
+  });
   it("adds nothing when a batch doesn't fit", () => {
     const w = make();
     w.add(Array.from({ length: MAX_MESSAGES }, (_, i) => item("Hi", String(i))));
