@@ -121,6 +121,8 @@ interface Issue { number: number; title: string; body: string | null; created_at
  */
 export async function githubIssues(repo: string, since: string, fetcher: typeof fetch = fetch): Promise<{ messages: NewMessage[]; total: number }> {
   const messages: NewMessage[] = [];
+  // GitHub ignores capitals in names. One spelling keeps an issue from being added twice.
+  const source = `GitHub ${repo.toLowerCase()}`;
   let total = 0;
   for (let page = 1; page <= 10; page++) {
     const query = new URLSearchParams({ q: `repo:${repo} is:issue created:>=${since}`, sort: "created", order: "desc", per_page: "100", page: String(page) });
@@ -136,7 +138,7 @@ export async function githubIssues(repo: string, since: string, fetcher: typeof 
     const answer = (await response.json()) as { total_count: number; items: Issue[] };
     total = answer.total_count;
     for (const issue of answer.items) {
-      messages.push({ text: `${issue.title}. ${issue.body ?? ""}`.slice(0, 20_000), at: issue.created_at, source: `GitHub ${repo}`, ref: String(issue.number), url: issue.html_url });
+      messages.push({ text: `${issue.title}. ${issue.body ?? ""}`.slice(0, 20_000), at: issue.created_at, source, ref: String(issue.number), url: issue.html_url });
     }
     if (answer.items.length < 100) break;
   }
