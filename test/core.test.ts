@@ -160,6 +160,15 @@ describe("workspace", () => {
     expect(brief.claims.flatMap((c) => c.quotes)).toEqual(input.draft.claims.flatMap((c) => c.quotes));
     expect(w.decisions("2017-03-14").map((d) => d.outcome.verdict)).toEqual(expect.arrayContaining(["fell", "unclear"]));
   });
+  it("lists a fix logged after the last message", () => {
+    const store = new MemoryStore();
+    store.addMessages(k9);
+    const w = new Workspace(store);
+    const [signal] = w.overview("2017-01-07").signals;
+    w.decide({ signal_id: signal!.id, as_of: "2017-01-07", note: "Fixed", fixed_on: "2026-12-01" });
+    expect(w.overview().decisions.map((d) => d.outcome.verdict)).toEqual(["too_soon"]);
+    expect(w.signal(signal!.id, "2017-01-07").decisions).toHaveLength(1);
+  });
   it("takes quotes out of briefs when their messages are removed", () => {
     const quotes = BRIEF(k9).draft.claims.flatMap((c) => c.quotes);
     const after = (moved: Set<string>) => {

@@ -186,12 +186,11 @@ export class Workspace {
   }
   removeRelease = (id: string) => this.#store.remove("release", id);
 
-  /** Each fix with a fresh verdict, measured up to `asOf`. */
+  /** Each fix with a fresh verdict, measured up to `asOf`. A fix after that day is listed too, as too soon to tell. */
   decisions(asOf?: string) {
     const all = this.#all();
     const end = endOf(asOf ?? this.#latest(all));
     return this.#store.list("decision")
-      .filter((d) => d.fixedAt < end)
       .sort((x, y) => y.fixedAt - x.fixedAt)
       .map((d) => ({ ...d, outcome: outcome(all, d.terms, d.from, d.fixedAt, Math.min(end, d.fixedAt + 56 * DAY)) }));
   }
