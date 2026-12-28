@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { detect } from "../core/detect.ts";
 import { connection, readDraft, write } from "../web/src/ai.ts";
 import { asMessages } from "../web/src/example.ts";
+import { newSource } from "../core/schemas.ts";
 import { batches, dateOrder, githubIssues, guessColumns, parseCsv, parseDate, toMessages } from "../web/src/import.ts";
 
 describe("CSV files", () => {
@@ -68,6 +69,12 @@ describe("GitHub", () => {
     expect(found.messages).toHaveLength(130);
     expect(new Set(found.messages.map((m) => m.ref)).size).toBe(130);
     expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+  it("knows a repository whatever capitals are typed", async () => {
+    const issue = { number: 1, title: "T", body: null, created_at: "2026-01-04T00:00:00Z", html_url: "https://github.com/a/b/issues/1" };
+    const read = async (repo: string) => (await githubIssues(repo, "2025-12-01", (async () => Response.json({ total_count: 1, items: [issue] })) as typeof fetch)).messages;
+    expect(await read("Owner/Repo")).toEqual(await read("owner/repo"));
+    expect(newSource.parse({ repo: "Owner/Repo" })).toEqual({ repo: "owner/repo" });
   });
   it("explains refusals", async () => {
     const status = (code: number) => githubIssues("a/b", "2025-12-01", (async () => new Response("{}", { status: code })) as typeof fetch);

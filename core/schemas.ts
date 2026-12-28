@@ -31,7 +31,7 @@ export const draft = z.object({
   next_step: words(600),
 });
 export const newBrief = z.object({ signal_id: words(120), as_of: day, written_by: words(60), draft });
-export const newSource = z.object({ repo: z.string().regex(/^[\w.-]{1,100}\/[\w.-]{1,100}$/, "Use the form owner/name.") });
+export const newSource = z.object({ repo: z.string().regex(/^[\w.-]{1,100}\/[\w.-]{1,100}$/, "Use the form owner/name.").toLowerCase() });
 
 export type NewMessage = z.input<typeof newMessage>;
 export type NewDecision = z.infer<typeof newDecision>;
