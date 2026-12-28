@@ -160,6 +160,24 @@ describe("workspace", () => {
     expect(brief.claims.flatMap((c) => c.quotes)).toEqual(input.draft.claims.flatMap((c) => c.quotes));
     expect(w.decisions("2017-03-14").map((d) => d.outcome.verdict)).toEqual(expect.arrayContaining(["fell", "unclear"]));
   });
+  it("shows only quotes from messages still in the signal", () => {
+    const w = make();
+    const day = (n: number) => START + n * DAY;
+    const item = (text: string, n: number, ref: string) => ({ text, at: day(n), source: "api", ref });
+    w.add(Array.from({ length: 60 }, (_, i) => item("Lovely colours", i, `old${i}`)));
+    const both = Array.from({ length: 9 }, (_, i) => item("Alpha beta", 85 + (i % 5), `both${i}`));
+    w.add([...both, ...Array.from({ length: 8 }, (_, i) => item("Alpha", 85 + (i % 5), `alpha${i}`))]);
+    const as_of = dayOf(day(90));
+    const [before] = w.overview(as_of).signals;
+    const about = w.signal(before!.id, as_of).messages;
+    const claims = ["Alpha beta", "Alpha"].map((text) => ({ text, quotes: [{ message_id: about.find((m) => m.text === text)!.id, quote: text }] }));
+    w.saveBrief({ signal_id: before!.id, as_of, written_by: "test", draft: { claims, cannot_tell: "x", next_step: "y" } });
+    w.add(Array.from({ length: 40 }, (_, i) => item("Beta", 85 + (i % 5), `beta${i}`)));
+    const after = w.signal(before!.id, as_of);
+    const now = new Set(after.messages.map((m) => m.id));
+    expect(claims.filter((c) => !now.has(c.quotes[0]!.message_id))).toHaveLength(1);
+    expect(after.brief!.claims.map((c) => c.text)).toEqual(["Alpha"]);
+  });
   it("lists a fix logged after the last message", () => {
     const store = new MemoryStore();
     store.addMessages(k9);

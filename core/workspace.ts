@@ -47,6 +47,13 @@ export function contentId(text: string): string {
   return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36).padStart(11, "0");
 }
 
+/** The brief with only the quotes whose messages are in `ids`, and only the claims that still have one. */
+function supported(brief: Brief | undefined, ids: Set<string>): Brief | null {
+  if (!brief || brief.claims.every((c) => c.quotes.every((q) => ids.has(q.message_id)))) return brief ?? null;
+  const claims = brief.claims.map((c) => ({ ...c, quotes: c.quotes.filter((q) => ids.has(q.message_id)) })).filter((c) => c.quotes.length);
+  return claims.length ? { ...brief, claims } : null;
+}
+
 export class Workspace {
   readonly #store: Store;
   readonly #now: () => number;
@@ -111,7 +118,8 @@ export class Workspace {
     return {
       signal, asOf: day, messages, earlier, usualFrom: report.usualFrom, recentFrom: report.recentFrom,
       releases: this.releases().filter((r) => r.at >= report.usualFrom && r.at < report.asOf),
-      brief: this.#store.list("brief").find((b) => b.id === contentId(`${signal.id} ${day}`)) ?? null,
+      // Later imports can move a quoted message out of this signal, so look again each time.
+      brief: supported(this.#store.list("brief").find((b) => b.id === contentId(`${signal.id} ${day}`)), new Set(signal.messageIds)),
       decisions: this.decisions().filter((d) => d.terms.some((t) => signal.terms.includes(t))),
     };
   }
@@ -164,9 +172,9 @@ export class Workspace {
     // A brief may only quote messages that are still here.
     const here = new Set(this.#all().map((m) => m.id));
     for (const brief of this.#store.list("brief")) {
-      const claims = brief.claims.map((c) => ({ ...c, quotes: c.quotes.filter((q) => here.has(q.message_id)) })).filter((c) => c.quotes.length);
-      if (!claims.length) this.#store.remove("brief", brief.id);
-      else if (claims.flatMap((c) => c.quotes).length < brief.claims.flatMap((c) => c.quotes).length) this.#store.put("brief", { ...brief, claims });
+      const left = supported(brief, here);
+      if (!left) this.#store.remove("brief", brief.id);
+      else if (left !== brief) this.#store.put("brief", left);
     }
   }
   followRepo(repo: string) {
