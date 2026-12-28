@@ -160,6 +160,22 @@ describe("workspace", () => {
     expect(brief.claims.flatMap((c) => c.quotes)).toEqual(input.draft.claims.flatMap((c) => c.quotes));
     expect(w.decisions("2017-03-14").map((d) => d.outcome.verdict)).toEqual(expect.arrayContaining(["fell", "unclear"]));
   });
+  it("takes quotes out of briefs when their messages are removed", () => {
+    const quotes = BRIEF(k9).draft.claims.flatMap((c) => c.quotes);
+    const after = (moved: Set<string>) => {
+      const store = new MemoryStore();
+      store.addMessages(k9.map((m) => (moved.has(m.id) ? { ...m, source: "Other" } : m)));
+      const w = new Workspace(store);
+      w.saveBrief(BRIEF(k9));
+      w.removeSource("Other");
+      return w.export().briefs;
+    };
+    const gone = quotes[0]!.message_id;
+    const [brief] = after(new Set([gone]));
+    expect(brief!.claims.flatMap((c) => c.quotes)).toEqual(quotes.filter((q) => q.message_id !== gone));
+    expect(brief!.claims.every((c) => c.quotes.length)).toBe(true);
+    expect(after(new Set(quotes.map((q) => q.message_id)))).toEqual([]);
+  });
   it("refuses a brief with no real quote", () => {
     const store = new MemoryStore();
     store.addMessages(k9);
