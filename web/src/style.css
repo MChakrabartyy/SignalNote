@@ -290,7 +290,6 @@ details ul { padding-left: 1.1rem; margin-top: 0.5rem; }
   .wall-day > span { font-size: 0.85rem; line-height: 1.5rem; }
   .wall .square { width: 1.6rem; }
   .open .message > p:first-child, .evidence blockquote { font-size: 1.25rem; }
-  .squares-day.far { display: none; }
   .picker { grid-template-columns: 1fr 1fr; }
   .picker-track { grid-column: 1 / -1; grid-row: 1; }
   .picker > button { min-height: 2.6rem; }

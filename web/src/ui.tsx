@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { DAY, reading, type Outcome } from "../../core/detect.ts";
 import { dayOf, type Release } from "../../core/workspace.ts";
 import type { Message } from "../../core/text.ts";
@@ -87,14 +87,21 @@ export function Copy({ text, children }: { text: string | (() => string); childr
   );
 }
 
+const small = matchMedia("(max-width: 34rem)");
+const useSmall = () => useSyncExternalStore((changed) => {
+  small.addEventListener("change", changed);
+  return () => small.removeEventListener("change", changed);
+}, () => small.matches);
+
 interface Point { at: number; id?: string }
 
-/** Messages on one theme as squares, stacked by day. Marked squares are in the week being looked at. With `pick`, a square opens its message. */
+/** Messages on one theme as squares, stacked by day. Marked squares are in the week being looked at. With `pick`, a square opens its message. Phones show the last two weeks, so a square is big enough to tap. */
 export function Squares({ points, from, to, recentFrom, releases = [], label, pick }: { points: Point[]; from: number; to: number; recentFrom: number; releases?: Release[]; label: string; pick?: (id: string) => void }) {
   const [at, setAt] = useState<string>();
   const box = useRef<HTMLDivElement>(null);
-  const start = Math.floor(from / DAY);
-  const days = Array.from({ length: Math.max(1, Math.round(to / DAY) - start) }, (_, i) => {
+  const last = Math.round(to / DAY);
+  const start = Math.max(Math.floor(from / DAY), useSmall() ? last - 14 : 0);
+  const days = Array.from({ length: Math.max(1, last - start) }, (_, i) => {
     const day = (start + i) * DAY;
     const here = (m: { at: number }) => m.at >= day && m.at < day + DAY;
     return { day, points: points.filter(here), releases: releases.filter(here) };
@@ -114,7 +121,7 @@ export function Squares({ points, from, to, recentFrom, releases = [], label, pi
       {days.map((d, i) => {
         const now = d.day >= recentFrom;
         return (
-          <span key={d.day} className={`squares-day${now ? " now" : ""}${days.length - i > 14 ? " far" : ""}`}>
+          <span key={d.day} className={`squares-day${now ? " now" : ""}`}>
             {(days.length - 1 - i) % 7 === 0 && <span className="squares-date" aria-hidden="true">{shortDate(d.day)}</span>}
             {d.points.map((m, n) => pick
               ? <button key={m.id} data-id={m.id} className={now ? "square now" : "square"} tabIndex={m.id === current ? 0 : -1} aria-label={`Read message from ${shortDate(m.at)}`} onClick={() => { setAt(m.id); pick(m.id!); }} />
