@@ -54,9 +54,10 @@ sequenceDiagram
     B->>B: Read the CSV, skip rows with no text or date
     loop Each batch of up to 500
         B->>W: POST /api/v1/messages
-        W->>L: Add this many to today's count?
+        W->>W: Clean, skip repeats
+        W->>L: Add the new ones to today's count?
         L-->>W: Yes
-        W->>W: Clean, skip repeats, store
+        W->>W: Store
         W-->>B: Added, already here, empty
     end
 ```

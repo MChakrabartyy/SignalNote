@@ -13,7 +13,7 @@ Two small Durable Objects count use, so that nobody can use up the free plan for
 | `Ledger` | site | new workspaces a day | 5 a network, 100 in all |
 | `Ledger` | site | new messages a day | 6,000 a network, 20,000 in all |
 
-The [entrance](entrance.md) asks the gate about every request that will reach storage. The [workspace](workspace.md) asks the ledger before it adds messages. A network is one IPv4 address or one IPv6 /64.
+The [entrance](entrance.md) asks the gate about every request that will reach storage. The [workspace](workspace.md) asks the ledger before it adds messages, and counts only the ones it doesn't have yet. A network is one IPv4 address or one IPv6 /64.
 
 [Why Cloudflare's limiter isn't enough](decisions/count-requests-exactly.md)
 

@@ -7,7 +7,7 @@ files: [server/worker.ts, server/store.ts]
 
 One Durable Object for each workspace, called `Room` in the code. It holds that workspace's own SQLite database and does all of its work.
 
-It checks the key's hash, then hands the request to the [REST API](rest-api.md) or the [MCP server](mcp-server.md). Both use the [workspace rules](workspace-rules.md) on top of the database in `store.ts`. New messages are counted against the daily [limits](limits.md) first.
+It checks the key's hash, then hands the request to the [REST API](rest-api.md) or the [MCP server](mcp-server.md). Both use the [workspace rules](workspace-rules.md) on top of the database in `store.ts`. Messages it doesn't have yet are counted against the daily [limits](limits.md) before they are stored.
 
 | Table | Holds |
 | --- | --- |

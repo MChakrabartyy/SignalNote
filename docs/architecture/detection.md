@@ -14,7 +14,7 @@ A phrase becomes a signal when all of these hold:
 3. it makes up a larger share of all messages, so a busy week alone isn't news;
 4. it is still surprising after allowing for how many phrases were tested.
 
-Phrases that mostly occur in the same messages become one signal. A signal from the last few days stays until its chance rises above 3%, so it doesn't blink on and off.
+Phrases that mostly occur in the same messages become one signal, as long as those messages taken together are still a surprising rise. A signal from the last few days stays until its chance rises above 3%, so it doesn't blink on and off.
 
 The same file checks a fix. It says messages fell only when both the pace and the share dropped.
 

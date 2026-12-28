@@ -13,6 +13,8 @@ CSV files and GitHub issues are read in the browser too. The page sends messages
 
 [Briefs](briefs.md) written with a visitor's own Claude or OpenAI key go from this page straight to that company. The key lives in the page's memory and is gone after a reload.
 
+Search waits for a pause in typing, so a word costs one request.
+
 ## How it fails
 
 - **A date can't be read, or doesn't exist.** The row is skipped and counted, so the person sees how many were left out.
