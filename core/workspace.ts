@@ -124,16 +124,19 @@ export class Workspace {
     };
   }
 
-  /** Every word must appear. Newest first. */
-  search(query: string, limit = 50, before = Infinity): { total: number; messages: Message[] } {
+  /** Every word must appear. Newest first. For the next page, give the last message's ID as `after`. */
+  search(query: string, limit = 50, after?: string): { total: number; messages: Message[] } {
     const wanted = query.toLowerCase().split(/\s+/).filter(Boolean).slice(0, 10);
     const found = this.#all()
-      .filter((m) => m.at < before && wanted.every((word) => m.text.toLowerCase().includes(word)))
+      .filter((m) => wanted.every((word) => m.text.toLowerCase().includes(word)))
       .sort((x, y) => y.at - x.at || (x.id < y.id ? -1 : 1));
-    return { total: found.length, messages: found.slice(0, limit) };
+    const from = after === undefined ? 0 : found.findIndex((m) => m.id === after) + 1;
+    if (after !== undefined && !from) throw new UserError(404, "no_such_message", "The message in `after` isn't in these results. Start again without it.");
+    return { total: found.length, messages: found.slice(from, from + limit) };
   }
 
-  add(incoming: z.output<typeof newMessage>[]): { added: number; already_here: number; empty: number } {
+  /** The messages in a batch that aren't here yet. Refuses the batch if they don't fit. */
+  #fresh(incoming: z.output<typeof newMessage>[]) {
     const known = new Set(this.#all().map((m) => m.id));
     const before = known.size;
     const fresh: Message[] = [];
@@ -152,6 +155,17 @@ export class Workspace {
     if (before + fresh.length > MAX_MESSAGES) {
       throw new UserError(413, "workspace_full", `A workspace holds ${MAX_MESSAGES.toLocaleString("en")} messages. This one has ${before.toLocaleString("en")}, so these ${fresh.length} don't fit. Import a shorter period, or remove a source in Settings.`);
     }
+    return { fresh, empty };
+  }
+  /** Adds a batch. `allow` is asked first, with the number of messages that are new, and can refuse by throwing. */
+  async import(incoming: z.output<typeof newMessage>[], allow: (count: number) => Promise<void>) {
+    const { fresh } = this.#fresh(incoming);
+    if (fresh.length) await allow(fresh.length);
+    return this.add(incoming);
+  }
+  add(incoming: z.output<typeof newMessage>[]): { added: number; already_here: number; empty: number } {
+    // Worked out again, because another request may have added some of them while `import` waited.
+    const { fresh, empty } = this.#fresh(incoming);
     this.#store.addMessages(fresh);
     return { added: fresh.length, already_here: incoming.length - fresh.length - empty, empty };
   }

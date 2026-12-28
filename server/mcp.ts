@@ -64,10 +64,7 @@ function build({ workspace, spend }: Room) {
     title: "Add messages", annotations: { ...writes, idempotentHint: true },
     inputSchema: z.object({ messages: z.array(newMessage).min(1).max(100) }),
     description: "Adds customer messages exactly as written. Never add invented ones. Give each a ref to make repeats safe.",
-  }, ({ messages }) => answer(async () => {
-    await spend(messages.length);
-    return workspace.add(messages);
-  }));
+  }, ({ messages }) => answer(() => workspace.import(messages, spend)));
 
   server.registerTool("save_brief", {
     title: "Save a brief", annotations: writes,

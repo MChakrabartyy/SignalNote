@@ -87,15 +87,14 @@ const w = (c: Context<App>) => c.var.room.workspace;
 api.get("/api/v1/overview", (c) => c.json(w(c).overview(asOf(c))));
 api.get("/api/v1/signals/:id", (c) => c.json(w(c).signal(c.req.param("id"), asOf(c))));
 
-const page = z.object({ q: z.string().max(200).default(""), limit: z.coerce.number().int().min(1).max(200).default(50), before: z.coerce.number().optional() });
+const page = z.object({ q: z.string().max(200).default(""), limit: z.coerce.number().int().min(1).max(200).default(50), after: z.string().max(40).optional() });
 api.get("/api/v1/messages", (c) => {
-  const { q, limit, before } = parse(page, c.req.query());
-  return c.json(w(c).search(q, limit, before));
+  const { q, limit, after } = parse(page, c.req.query());
+  return c.json(w(c).search(q, limit, after));
 });
 api.post("/api/v1/messages", async (c) => {
   const { messages } = await body(c, newMessages);
-  await c.var.room.spend(messages.length);
-  return c.json(w(c).add(messages), 201);
+  return c.json(await w(c).import(messages, c.var.room.spend), 201);
 });
 
 api.get("/api/v1/sources", (c) => c.json(w(c).sources()));
